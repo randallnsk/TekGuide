@@ -59,20 +59,30 @@
       '<h2 id="eq-panel-title">' + TG.esc(eq.name) + '</h2></div>' +
       '<button type="button" class="sheet-close eq-close" aria-label="Close">✕</button></header>';
 
-    // Picture: your photo first, drawing second
-    h += '<section class="eq-sec">';
-    if (photos.length) {
-      h += '<div class="eq-tabs" role="tablist">' +
-        '<button type="button" role="tab" aria-selected="true" data-view="photo">Your building</button>' +
-        '<button type="button" role="tab" aria-selected="false" data-view="drawing">Labeled drawing</button></div>';
-      h += '<div class="eq-view" data-pane="photo">' + photos.map(function (p) {
-        return '<figure class="eq-photo"><img src="' + TG.esc(p.src) + '" alt="' + TG.esc(p.caption) + '" loading="lazy">' +
-          '<figcaption>' + TG.esc(p.caption) + '</figcaption></figure>';
-      }).join('') + '</div>';
-      h += '<div class="eq-view" data-pane="drawing" hidden>' + drawing(key, eq.name) + '</div>';
-    } else {
-      h += '<div class="eq-view">' + drawing(key, eq.name) + '</div>';
+    // Picture tabs: your building's photos, then example photos, then the drawing
+    var examples = (window.TG_EXAMPLES && window.TG_EXAMPLES[key]) || [];
+    function fig(p) {
+      var c = p.credit;
+      return '<figure class="eq-photo"><img src="' + TG.esc(p.src) + '" alt="' + TG.esc(p.caption) + '" loading="lazy">' +
+        '<figcaption>' + TG.esc(p.caption) +
+        (c ? '<span class="eq-credit">Photo: ' + TG.esc(c.author) + ', <a href="' + TG.esc(c.licenseUrl) + '" target="_blank" rel="noopener">' +
+          TG.esc(c.license) + '</a>, via <a href="' + TG.esc(c.source) + '" target="_blank" rel="noopener">Wikimedia Commons</a>' +
+          (c.changes ? '. ' + TG.esc(c.changes) : '') + '</span>' : '') +
+        '</figcaption></figure>';
     }
+    var views = [];
+    if (photos.length) views.push({ id: 'photo', label: 'Your building', html: photos.map(fig).join('') });
+    if (examples.length) views.push({ id: 'example', label: 'Example photo', html: examples.map(fig).join('') });
+    views.push({ id: 'drawing', label: 'Labeled drawing', html: drawing(key, eq.name) });
+    h += '<section class="eq-sec">';
+    if (views.length > 1) {
+      h += '<div class="eq-tabs" role="tablist">' + views.map(function (v, i) {
+        return '<button type="button" role="tab" aria-selected="' + (i === 0) + '" data-view="' + v.id + '">' + v.label + '</button>';
+      }).join('') + '</div>';
+    }
+    h += views.map(function (v, i) {
+      return '<div class="eq-view" data-pane="' + v.id + '"' + (i ? ' hidden' : '') + '>' + v.html + '</div>';
+    }).join('');
     h += '</section>';
 
     h += spotList(key);
@@ -157,6 +167,9 @@
 
   TG.equip = {
     open: open, close: close,
-    hasPhoto: function (key) { return !!(B.photos && B.photos[key] && B.photos[key].length); }
+    hasPhoto: function (key) {
+      var E = window.TG_EXAMPLES || {};
+      return !!((B.photos && B.photos[key] && B.photos[key].length) || (E[key] && E[key].length));
+    }
   };
 })();
