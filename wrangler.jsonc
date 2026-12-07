@@ -1,0 +1,6 @@
+// Cloudflare Workers settings: publishes only the public dist/ folder (made by tools/build-site.js).
+{
+  "name": "tekguide",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist" }
+}
