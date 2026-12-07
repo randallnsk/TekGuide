@@ -25,7 +25,19 @@ the app saves it on the phone for use with no signal.
 - `node tools/build-preview.js <out.html>` still makes the single-file preview.
 - `build/` is not saved in git. The host must run `node tools/build-content.js` as its build step.
 
-## Phase 3 plan (to build after accounts exist)
+## Phase 3 (code written and tested with fake servers)
+
+- `supabase/migrations/001_paid.sql`: subscriptions, devices and app_content tables, locked to the server.
+- `supabase/functions/`: claim-device, get-content, create-checkout, customer-portal, stripe-webhook.
+- `loader.js` + `config.js`: sign in, subscribe screen, one-device check, 3-day offline grace,
+  account button (manage subscription, sign out).
+- `tools/build-site.js`: builds `dist/`, the public site, with no guide data (it checks).
+- `tools/upload-content.js`, `tools/deploy-functions.js`: push the guides and functions to Supabase.
+
+Supabase Edge Function secrets the owner adds in the Supabase dashboard:
+`STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`, `APP_URL`.
+
+## Phase 3 design notes
 
 ### Subscription check
 - Table `subscriptions`: `user_id`, `stripe_customer_id`, `status`, `current_period_end`.
