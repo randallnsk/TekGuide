@@ -332,6 +332,9 @@
   } catch (e) { /* not available here; the app still works online */ }
 
   TG.start = function () { if (TG.search) TG.search.init(); route(); };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', TG.start);
-  else setTimeout(TG.start, 0);
+  // loader.js starts the app itself once the content and every app file have loaded.
+  if (!window.TG_LOADER) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', TG.start);
+    else setTimeout(TG.start, 0);
+  }
 })();

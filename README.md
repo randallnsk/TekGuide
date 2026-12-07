@@ -4,15 +4,16 @@ A plain-language field guide for new maintenance technicians in commercial build
 It is a website that works like an app: open it in a phone browser, tap **Add to Home Screen**, and it works offline after the first visit.
 
 ## Edit the content
-All the writing lives in the system files below (hvac.js, plumbing.js and so on). You do not need to touch the code.
-- `hvac.js`, `plumbing.js`, `electrical.js`, `fire-life-safety.js` – overview, equipment, troubleshooting guides, safety, glossary for each system
-- `daily-rounds.js` – daily rounds checklist items
-- `escalation.js` – when to stop and call for help
-- `drawings.js` – labeled drawings for every equipment type
-- `manuals.js` – official manufacturer manual links (each one checked before adding)
-- `codeguides.js` – alarm flowcharts for equipment with alarm displays
-- `brands.js` – brand directory for HVAC, plumbing and electrical: websites and tech support numbers (with the date they were checked)
-- `building.js` – your building's own photos and exact manuals (photos go in the `photos` folder)
+All the writing lives in the `content/` folder (content/hvac.js, content/plumbing.js and so on). You do not need to touch the code. After editing, run `node tools/build-content.js` to rebuild the content bundle. See PAID-VERSION.md for how the paid version works.
+- `content/hvac.js`, `content/plumbing.js`, `content/electrical.js`, `content/fire-life-safety.js` – overview, equipment, troubleshooting guides, safety, glossary for each system
+- `content/daily-rounds.js` – daily rounds checklist items
+- `content/escalation.js` – when to stop and call for help
+- `content/drawings.js` – labeled drawings for every equipment type
+- `content/manuals.js` – official manufacturer manual links (each one checked before adding)
+- `content/codeguides.js` – alarm flowcharts for equipment with alarm displays
+- `content/brands.js` – brand directory for HVAC, plumbing and electrical: websites and tech support numbers (with the date they were checked)
+- `content/building.js` – exact-model code flowcharts and manuals (no workplace photos in the paid version)
+- `content/examples.js` – free-license example photos with their credits (photos go in the `photos` folder)
 
 This repository is public: never add addresses, phone numbers, staff names or photos that show where a building is.
 

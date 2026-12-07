@@ -87,15 +87,15 @@
 
     h += spotList(key);
 
-    // Your building's exact manuals
-    h += '<section class="eq-sec"><h3>Your building</h3>';
+    // Exact-model manuals
+    h += '<section class="eq-sec"><h3>Exact model manuals</h3>';
     if (mine.length) {
       h += '<ul class="links">' + mine.map(function (m) {
         return '<li><a href="' + TG.esc(m.url) + '" target="_blank" rel="noopener"><strong>' + TG.esc(m.title) + '</strong>' +
           '<span>' + TG.esc(m.note) + '</span><span class="host">' + TG.esc(host(m.url)) + ' ↗</span></a></li>';
       }).join('') + '</ul>';
     } else {
-      h += '<p class="eq-note">No exact manuals added yet. Take a photo of the nameplate and send it to whoever keeps this app.</p>';
+      h += '<p class="eq-note">No exact model manuals here yet. Read the model number off the nameplate and use the steps below to find the right one.</p>';
     }
     h += '</section>';
 

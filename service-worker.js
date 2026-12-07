@@ -1,14 +1,14 @@
 /* Saves the app on the phone so it works with no signal.
    When you change any file, bump VERSION so phones pick up the new copy. */
-var VERSION = 'tech-guide-v10';
+var VERSION = 'tech-guide-paid-v1';
 var FILES = [
   './', './index.html', './manifest.json',
-  './styles.css',
-  './app.js', './search.js', './checklist.js',
-  './hvac.js', './plumbing.js', './electrical.js', './fire-life-safety.js',
-  './daily-rounds.js', './escalation.js',
-  './drawings.js', './manuals.js', './building.js', './examples.js', './codeguides.js', './brands.js', './brandsui.js', './equipment.js',
-  './photos/elec-fuses.jpg', './photos/elec-lighting-4pin-cfl.jpg', './photos/elec-vfd-danfoss.jpg', './photos/ex-plumbing-backflow.jpg', './photos/ex-plumbing-ball-valves.jpg', './photos/ex-plumbing-ejector.jpg', './photos/ex-plumbing-floor-drain.jpg', './photos/ex-plumbing-flush-valve.jpg', './photos/ex-plumbing-grease-trap.jpg', './photos/ex-plumbing-roof-drain.jpg', './photos/ex-plumbing-water-heater.jpg', './photos/fire-exit-battery.jpg', './photos/fire-facp-notifier.jpg', './photos/hvac-ahu-evap-coil.jpg', './photos/hvac-ahu-filters.jpg', './photos/hvac-chiller-display.jpg', './photos/hvac-chiller-trane.jpg', './photos/hvac-exhaust-motor.jpg', './photos/hvac-rtu-compressor.jpg', './photos/hvac-rtu-dirty-coil.jpg', './photos/hvac-rtu-nameplate.jpg', './photos/hvac-rtu-trane.jpg', './photos/hvac-rtu-york-board.jpg', './photos/hvac-rtu-york-display.jpg', './photos/hvac-rtu-york.jpg', './photos/hvac-vav-bas-screen.jpg', './photos/hvac-vav-control-box.jpg',
+  './styles.css', './loader.js',
+  './app.js', './equipment.js', './brandsui.js', './search.js', './checklist.js',
+  // Phase 1: the content bundle is a plain file. Phase 3 moves it behind the login and
+  // caches it only after a paid user signs in (see PAID-VERSION.md).
+  './build/content.json',
+  './photos/ex-plumbing-backflow.jpg', './photos/ex-plumbing-ball-valves.jpg', './photos/ex-plumbing-ejector.jpg', './photos/ex-plumbing-floor-drain.jpg', './photos/ex-plumbing-flush-valve.jpg', './photos/ex-plumbing-grease-trap.jpg', './photos/ex-plumbing-roof-drain.jpg', './photos/ex-plumbing-water-heater.jpg',
   './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'
 ];
 
