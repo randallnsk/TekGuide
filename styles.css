@@ -635,3 +635,12 @@ html.gated .topbar .search, html.gated .bottomnav { display: none !important; }
 .bld-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .bld-pick:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
 .bld-link { margin-top: 12px; }
+
+/* wider screens: keep the building and its buttons together on the first screen */
+@media (min-width: 720px) {
+  .band-home .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 470px; column-gap: 24px; align-content: center; }
+  .band-home .page-title { grid-column: 1; align-self: end; }
+  .band-home .hero-sub { grid-column: 1; }
+  .band-home .pick { grid-column: 2; grid-row: 1 / span 2; }
+  .cutaway { width: 100%; margin-left: 0; }
+}

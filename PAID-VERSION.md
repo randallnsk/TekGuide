@@ -65,6 +65,21 @@ Supabase Edge Function secrets the owner adds in the Supabase dashboard:
 - Note: files that were ever public, including old workplace photos, were visible before
   that. Making the repo private hides the history from now on; it can't undo past copies.
 
+## My Building (optional)
+
+- Off by default. A quiet card on the home page offers it; "No thanks" hides the card for good.
+  Turning it off later hides everything and keeps what was saved.
+- `mybuilding.js` saves on the phone first (IndexedDB), then backs up through the
+  `my-building` function to `building_records` and `building_photos` (migration 002).
+  Newest change wins. Photos are shrunk on the phone, which also removes their location data.
+- Signing out wipes the phone's copy once everything is backed up.
+- Entries belong to one user for now. Company accounts would add a shared owner.
+
+## Troubleshooting pages
+
+- `guide.js` shows one problem per page, one step open at a time. In `content/`, a guide's
+  `mode` is empty (try steps until fixed), `'do'` (a procedure) or `'pick'` (choose what matches).
+
 ## Still for the owner to decide
 - Price, and whether to offer a free trial.
 - Terms of use and privacy policy (a lawyer or template service), and sales tax setup.
