@@ -639,7 +639,7 @@ html.gated .topbar .search, html.gated .bottomnav { display: none !important; }
 /* wider screens: keep the building and its buttons together on the first screen */
 @media (min-width: 720px) {
   .band-home .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 470px; column-gap: 24px; align-content: center; }
-  .band-home .page-title { grid-column: 1; align-self: end; }
+  .band-home .page-title { grid-column: 1; align-self: end; font-size: 58px; overflow-wrap: normal; }
   .band-home .hero-sub { grid-column: 1; }
   .band-home .pick { grid-column: 2; grid-row: 1 / span 2; }
   .cutaway { width: 100%; margin-left: 0; }
