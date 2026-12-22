@@ -24,7 +24,7 @@ const out = [
   app,
   // Same job as loader.js, done inline: put the content in place, then run the app files in order.
   script('(function (d) { window.TG_LOADER = true; for (var k in d) window[k] = d[k]; })(' + content + ');'),
-  ...['app.js', 'equipment.js', 'brandsui.js', 'search.js', 'checklist.js'].map((f) => script(read(f))),
+  ...['app.js', 'guide.js', 'equipment.js', 'brandsui.js', 'mybuilding.js', 'search.js', 'checklist.js'].map((f) => script(read(f))),
   script('window.TG && window.TG.start && window.TG.start();'),
 ].join('\n');
 

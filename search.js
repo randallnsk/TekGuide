@@ -39,6 +39,7 @@
         index.push({ sys: TG.sys((b.trades || ['hvac'])[0] === 'electrical' ? 'electrical' : ((b.trades || ['hvac'])[0] === 'plumbing' ? 'plumbing' : 'hvac')), type: 'Brand', title: b.name, text: (b.aka || '') + ' ' + (b.search || '') + ' ' + b.makesText + ' ' + b.phones.map(function (p) { return p.label + ' ' + p.number; }).join(' '), target: 'brand-' + b.id, page: 'brands', boost: 6 });
       });
     }
+    if (TG.building) TG.building.searchItems().forEach(function (b) { b.sys = null; b.target = null; index.push(b); });
     var E = window.TG_ESCALATION;
     if (E) {
       E.universal.forEach(function (u, i) {
@@ -122,6 +123,7 @@
   }
 
   TG.search = {
+    refresh: function () { build(); },
     init: function () {
       build();
       var input = document.getElementById('q');
@@ -143,8 +145,8 @@
           h += '<p class="empty-results">Nothing found for “' + TG.esc(q) + '”. Try a simpler word, like <strong>leak</strong>, <strong>filter</strong> or <strong>boiler</strong>.</p>';
         } else {
           current.forEach(function (it, i) {
-            h += '<button type="button" class="result" data-i="' + i + '" style="--sys:' + (it.sys ? it.sys.color : 'var(--danger)') + '">' +
-              '<span class="result-meta label">' + TG.esc(it.sys ? it.sys.name : 'All systems') + ' · ' + TG.esc(it.type) + '</span>' +
+            h += '<button type="button" class="result" data-i="' + i + '" style="--sys:' + (it.sys ? it.sys.color : it.place ? 'var(--accent)' : 'var(--danger)') + '">' +
+              '<span class="result-meta label">' + TG.esc(it.place || (it.sys ? it.sys.name : 'All systems')) + ' · ' + TG.esc(it.type) + '</span>' +
               '<span class="result-title">' + highlight(it.title, toks) + '</span>' +
               '<span class="result-snip">' + highlight(snippet(it.text, toks), toks) + '</span></button>';
           });

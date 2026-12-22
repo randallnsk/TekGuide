@@ -38,6 +38,12 @@
       d.art.join('') + marks + '</svg>';
   }
 
+  // The same drawing without number markers, for the equipment tiles.
+  function thumb(key) {
+    var d = D[key];
+    return d ? '<svg class="eq-svg" viewBox="-14 -14 348 208" aria-hidden="true">' + d.art.join('') + '</svg>' : '';
+  }
+
   function spotList(key) {
     var d = D[key];
     if (!d) return '';
@@ -50,7 +56,7 @@
     var f = find(key);
     if (!f) return '';
     var eq = f.eq, sys = f.sys;
-    var photos = (B.photos && B.photos[key]) || [];
+    var photos = (TG.building ? TG.building.photosFor(key) : []).concat((B.photos && B.photos[key]) || []);
     var mine = (B.manuals && B.manuals[key]) || [];
     var libs = ((M.byEquipment && M.byEquipment[key]) || []).map(function (k) { return M.libraries[k]; }).filter(Boolean);
     var h = '<div class="eq-panel-inner" style="--sys:' + sys.color + '">';
@@ -85,7 +91,10 @@
     }).join('');
     h += '</section>';
 
-    h += spotList(key);
+    var seen = new Set();
+    h += '<section class="eq-sec"><p>' + TG.fmt(eq.what, seen) + '</p><p class="where"><strong>Where:</strong> ' + TG.fmt(eq.where, seen) + '</p></section>' + spotList(key) +
+      '<section class="eq-sec"><h3>What to check</h3><ul class="ticks">' + eq.check.map(function (x) { return '<li>' + TG.fmt(x, seen) + '</li>'; }).join('') + '</ul></section>';
+    if (TG.building) h += TG.building.panelList(key);
 
     // Exact-model manuals
     h += '<section class="eq-sec"><h3>Exact model manuals</h3>';
@@ -166,10 +175,10 @@
   window.addEventListener('hashchange', close);
 
   TG.equip = {
-    open: open, close: close,
+    open: open, close: close, thumb: thumb,
     hasPhoto: function (key) {
       var E = window.TG_EXAMPLES || {};
-      return !!((B.photos && B.photos[key] && B.photos[key].length) || (E[key] && E[key].length));
+      return !!((TG.building && TG.building.photosFor(key).length) || (B.photos && B.photos[key] && B.photos[key].length) || (E[key] && E[key].length));
     }
   };
 })();

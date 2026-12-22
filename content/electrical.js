@@ -151,7 +151,7 @@ window.TG_CONTENT.electrical = {
       tip: "GFCIs wear out. If one will not trip when you press Test, it is not protecting anyone. Report it."
     },
     {
-      id: "hot-outlet", title: "Hot, buzzing or burnt-smelling outlet or switch",
+      id: "hot-outlet", mode: "do", title: "Hot, buzzing or burnt-smelling outlet or switch",
       symptom: "A cover plate is warm, crackles, buzzes, sparks or smells like burning plastic.",
       loto: true,
       steps: [
@@ -188,7 +188,7 @@ window.TG_CONTENT.electrical = {
       tip: "Clearing a VFD fault can restart the motor instantly. Make sure nobody is near the fan or pump before anyone presses reset."
     },
     {
-      id: "outage", title: "Power outage",
+      id: "outage", mode: "do", title: "Power outage",
       symptom: "Power is out to the whole building or a large part of it.",
       loto: false,
       steps: [

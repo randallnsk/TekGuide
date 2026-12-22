@@ -1,4 +1,4 @@
-# Tech Guide
+# TekGuide
 
 A plain-language field guide for new maintenance technicians in commercial buildings.
 It is a website that works like an app: open it in a phone browser, tap **Add to Home Screen**, and it works offline after the first visit.

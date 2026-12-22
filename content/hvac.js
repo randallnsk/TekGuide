@@ -168,7 +168,7 @@ window.TG_CONTENT.hvac = {
       tip: "Leaks often come back on hot, humid days. Add the unit to your watch list for the next week."
     },
     {
-      id: "noise-smell", title: "Strange noise, smell or shaking",
+      id: "noise-smell", mode: "pick", title: "Strange noise, smell or shaking",
       symptom: "Something sounds, smells or feels different from normal.",
       loto: true,
       steps: [

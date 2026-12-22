@@ -1,10 +1,10 @@
 /* Saves the app on the phone so it works with no signal.
    When you change any file, bump VERSION so phones pick up the new copy. */
-var VERSION = 'tech-guide-paid-v3';
+var VERSION = 'tech-guide-paid-v4';
 var FILES = [
   './', './index.html', './manifest.json',
   './styles.css', './config.js', './loader.js',
-  './app.js', './equipment.js', './brandsui.js', './search.js', './checklist.js',
+  './app.js', './guide.js', './equipment.js', './brandsui.js', './mybuilding.js', './search.js', './checklist.js',
   // The guides are not here: they come from the server after sign-in and are saved by loader.js.
   './photos/ex-plumbing-backflow.jpg', './photos/ex-plumbing-ball-valves.jpg', './photos/ex-plumbing-ejector.jpg', './photos/ex-plumbing-floor-drain.jpg', './photos/ex-plumbing-flush-valve.jpg', './photos/ex-plumbing-grease-trap.jpg', './photos/ex-plumbing-roof-drain.jpg', './photos/ex-plumbing-water-heater.jpg',
   './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'

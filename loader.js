@@ -5,7 +5,7 @@
   'use strict';
   window.TG_LOADER = true;
   var C = window.TG_CONFIG || {};
-  var APP_FILES = ['app.js', 'equipment.js', 'brandsui.js', 'search.js', 'checklist.js'];
+  var APP_FILES = ['app.js', 'guide.js', 'equipment.js', 'brandsui.js', 'mybuilding.js', 'search.js', 'checklist.js'];
   var KEY_SESSION = 'tg.session', KEY_CONTENT = 'tg.content';
   var GRACE_MS = (C.offlineGraceDays || 3) * 864e5;
   var view = document.getElementById('view');
@@ -34,7 +34,12 @@
     save(KEY_SESSION, sess);
     return sess;
   }
+  var refreshing = null; // the guides check and the My Building backup can ask at the same moment
   function freshSession() {
+    if (!refreshing) refreshing = renewSession().then(function (s) { refreshing = null; return s; }, function (e) { refreshing = null; throw e; });
+    return refreshing;
+  }
+  function renewSession() {
     var s = load(KEY_SESSION);
     if (!s) return Promise.resolve(null);
     if (s.expires_at - 60 > Date.now() / 1000) return Promise.resolve(s);
@@ -50,9 +55,23 @@
       return api('/functions/v1/' + name, body, s.access_token);
     });
   }
+  // Takes the guides, and any backed-up My Building data, off this phone.
+  // Building entries still waiting to be backed up stay for the same person's next sign-in.
+  function wipe() {
+    drop(KEY_CONTENT);
+    var b = load('tg.building');
+    if (!b || b.dirty) return;
+    try { indexedDB.deleteDatabase(b.db); drop('tg.building'); } catch (e) { /* storage blocked: nothing was kept */ }
+  }
+  window.TG_ACCOUNT = {
+    call: fn,
+    userId: function () {
+      try { return JSON.parse(atob(load(KEY_SESSION).access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; } catch (e) { return 'unknown'; }
+    }
+  };
   function signOut(message) {
     var s = load(KEY_SESSION);
-    drop(KEY_SESSION); drop(KEY_CONTENT);
+    drop(KEY_SESSION); wipe();
     if (s) api('/auth/v1/logout', {}, s.access_token).catch(function () {});
     if (started) { location.hash = ''; location.reload(); return; }
     showLogin(message);
@@ -226,7 +245,10 @@
       box.addEventListener('click', function (e) {
         var a = e.target.getAttribute('data-a');
         if (a === 'close') box.remove();
-        if (a === 'out') signOut();
+        if (a === 'out') {
+          var B = window.TG && TG.building;
+          if (B && B.waiting()) B.sync().then(function () { signOut(); }); else signOut(); // back up first when there's a signal
+        }
         if (a === 'manage') fn('customer-portal').then(function (j) { if (j.url) location.href = j.url; else { if (window.TG && TG.toast) TG.toast('Could not open billing. Try again later.'); } });
       });
     });
@@ -243,7 +265,7 @@
     if (!load(KEY_SESSION)) {
       var why = null;
       try { why = sessionStorage.getItem('tg.why'); sessionStorage.removeItem('tg.why'); } catch (e) { /* ignore */ }
-      drop(KEY_CONTENT); showLogin(why); return;
+      wipe(); showLogin(why); return;
     }
     if (!load(KEY_CONTENT)) screen('<h1 class="page-title">Loading…</h1><p class="hero-sub">Checking your account.</p>');
     fn('get-content').then(function (j) {
@@ -252,14 +274,14 @@
         if (!started) startApp(j.content);
         return;
       }
-      if (j.code === 'not_signed_in') { drop(KEY_CONTENT); showLogin('Please sign in again.'); return; }
+      if (j.code === 'not_signed_in') { wipe(); showLogin('Please sign in again.'); return; }
       if (j.code === 'other_device') {
         var why = "You're signed in on another device. Sign in here to use TekGuide on this phone instead.";
-        drop(KEY_SESSION); drop(KEY_CONTENT);
+        drop(KEY_SESSION); wipe();
         if (started) { try { sessionStorage.setItem('tg.why', why); } catch (e) { /* ignore */ } location.reload(); } else showLogin(why);
         return;
       }
-      if (j.code === 'no_subscription') { drop(KEY_CONTENT); if (started) location.reload(); else showSubscribe(); return; }
+      if (j.code === 'no_subscription') { wipe(); if (started) location.reload(); else showSubscribe(); return; }
       if (!started) useCacheOr(showNoSignal); // server trouble: use the saved copy if it's recent
     }).catch(function () { if (!started) useCacheOr(showNoSignal); });
   }

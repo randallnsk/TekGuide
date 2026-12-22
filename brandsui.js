@@ -51,17 +51,16 @@
 
   function brandCard(b) {
     var lib = b.manuals && MAN[b.manuals];
-    return '<article class="brand-card" id="brand-' + b.id + '" data-brand="' + b.id + '" style="--trade:' + TRADE_COLOR[b.trades[0]] + '">' +
-      '<header class="brand-head"><h3>' + TG.esc(b.name) + '</h3>' +
+    return '<details class="brand-card" id="brand-' + b.id + '" data-brand="' + b.id + '">' +
+      '<summary><span class="brand-name">' + TG.esc(b.name) + '</span><span class="brand-makes">' + TG.esc(b.makesText) + '</span>' +
+      '<span class="brand-dots" aria-hidden="true">' + b.trades.map(function (t) { return '<i style="background:' + TRADE_COLOR[t] + '"></i>'; }).join('') + '</span></summary>' +
       (b.aka ? '<p class="brand-aka">' + TG.esc(b.aka) + '</p>' : '') +
-      '<p class="brand-makes">' + TG.esc(b.makesText) + '</p>' +
-      '<p class="brand-trades">' + b.trades.map(function (t) { return '<span style="--trade:' + TRADE_COLOR[t] + '">' + TG.esc(t === 'hvac' ? 'HVAC' : t[0].toUpperCase() + t.slice(1)) + '</span>'; }).join('') + '</p></header>' +
       '<ul class="phones">' + b.phones.map(phoneRow).join('') + '</ul>' +
       (b.note ? '<p class="eq-note">' + TG.esc(b.note) + '</p>' : '') +
       '<div class="brand-links">' +
         '<a class="btn ghost sm" href="' + TG.esc(b.website) + '" target="_blank" rel="noopener">Support website ↗</a>' +
         (lib ? '<a class="btn ghost sm" href="' + TG.esc(lib.url) + '" target="_blank" rel="noopener">Manuals ↗</a>' : '') +
-      '</div></article>';
+      '</div></details>';
   }
 
   function matches(b, trade, f, q) {
@@ -76,15 +75,11 @@
   }
 
   function render() {
-    var h = '<section class="wrap" style="padding-block:22px 0;--sys:var(--c-hvac)">' +
-      '<a class="back" href="#home">' + TG.icon('back') + 'Home</a>' +
-      '<h1 class="page-title">Brands</h1>' +
-      '<p class="hero-sub">Read the brand off the nameplate, then find it here. ' + BRANDS.length + ' makers.</p>' +
-      '<div class="callfirst"><span class="label">Before you call</span><ol class="spot">' +
-        DATA.beforeYouCall.map(function (s) { return '<li><span>' + TG.fmt(s, null) + '</span></li>'; }).join('') + '</ol></div>' +
+    var h = TG.band({ back: 'home', title: 'Brands', sub: 'Read the brand off the nameplate, then find it here.' }) + '<section class="wrap">' +
+      '<details class="callfirst"><summary>Before you call, have these ready</summary><ol class="spot">' +
+        DATA.beforeYouCall.map(function (s) { return '<li><span>' + TG.fmt(s, null) + '</span></li>'; }).join('') + '</ol></details>' +
       '<div class="brand-tools">' +
-        '<label class="label" for="brand-q">Find a brand</label>' +
-        '<input id="brand-q" class="brand-q" type="search" placeholder="Brand or old name, like McQuay" autocomplete="off">' +
+        '<input id="brand-q" class="brand-q" type="search" aria-label="Find a brand" placeholder="Brand or old name, like McQuay" autocomplete="off">' +
         '<div class="trade-tabs" role="group" aria-label="Trade">' +
           TRADES.map(function (t, i) { return '<button type="button" class="ttab" data-t="' + t.id + '" style="--trade:' + t.color + '" aria-pressed="' + (i === 0) + '">' + TG.esc(t.label) + '</button>'; }).join('') +
         '</div>' +

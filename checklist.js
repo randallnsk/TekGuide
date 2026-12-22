@@ -33,16 +33,11 @@
 
   function render() {
     var st = getState(), p = progress();
-    var h = '<section class="wrap" style="padding-block:22px 0">' +
-      '<a class="back" href="#home">' + TG.icon('back') + 'Home</a>' +
-      '<h1 class="page-title">Daily rounds</h1>' +
-      '<div class="rounds-meter"><div class="plate" role="group" aria-label="Progress">' +
-        '<div><div class="label">' + TG.esc(dateLabel()) + '</div><div class="plate-title">Checked today</div></div>' +
-        '<div class="plate-count" id="rounds-count">' + p.done + '/' + p.total + '</div>' +
-        '<div class="plate-bar"><i id="rounds-bar" style="width:' + (p.total ? p.done / p.total * 100 : 0) + '%"></i></div>' +
-      '</div></div>';
+    var h = TG.band({ back: 'home', title: 'Daily rounds', sub: TG.esc(dateLabel()),
+      more: '<div class="meter" role="group" aria-label="Progress"><div class="plate-count" id="rounds-count">' + p.done + '/' + p.total + '</div>' +
+        '<div class="plate-bar"><i id="rounds-bar" style="width:' + (p.total ? p.done / p.total * 100 : 0) + '%"></i></div></div>' }) + '<section class="wrap">';
     groups().forEach(function (g) {
-      h += '<div class="group" style="--sys:' + g.sys.color + '"><div class="group-head"><span class="dot"></span><h2>' + TG.esc(g.sys.name) + '</h2></div><div class="checks">';
+      h += '<div class="group" style="--sys:' + g.sys.color + '"><div class="group-head">' + TG.icon(g.sys.icon) + '<h2>' + TG.esc(g.sys.name) + '</h2></div><div class="checks">';
       g.items.forEach(function (it) {
         h += '<label class="check" id="' + it.id + '"><input type="checkbox" id="cb-' + it.id + '" data-id="' + it.id + '"' + (st.checked[it.id] ? ' checked' : '') + '>' +
           '<span class="check-text"><span>' + TG.esc(it.text) + '</span><span class="check-why">' + TG.esc(it.why) + '</span></span></label>';

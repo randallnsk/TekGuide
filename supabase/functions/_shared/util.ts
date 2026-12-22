@@ -77,6 +77,18 @@ export async function getSubscription(userId: string): Promise<any | null> {
 
 export const ACTIVE = ["active", "trialing"];
 
+// The one gate for anything paid: signed in, on the current device, with an active subscription.
+// Returns the user, or the refusal to send back.
+export async function requireAccess(req: Request): Promise<{ user: User } | { refuse: Response }> {
+  const user = await getUser(req);
+  if (!user) return { refuse: json({ code: "not_signed_in" }, 401) };
+  const dev = (await db(`devices?user_id=eq.${user.id}&select=session_id`))?.[0];
+  if (!dev || dev.session_id !== user.sessionId) return { refuse: json({ code: "other_device" }, 409) };
+  const sub = await getSubscription(user.id);
+  if (!sub || !ACTIVE.includes(sub.status)) return { refuse: json({ code: "no_subscription", status: sub?.status ?? "none" }, 402) };
+  return { user };
+}
+
 export function handleOptions(req: Request): Response | null {
   return req.method === "OPTIONS" ? new Response("ok", { headers: CORS }) : null;
 }

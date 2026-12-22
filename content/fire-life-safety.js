@@ -99,7 +99,7 @@ window.TG_CONTENT.fire = {
 
   guides: [
     {
-      id: "trouble", title: "Fire alarm panel shows trouble",
+      id: "trouble", mode: "do", title: "Fire alarm panel shows trouble",
       symptom: "The panel is beeping and a yellow trouble light is on.",
       loto: false,
       steps: [
@@ -118,7 +118,7 @@ window.TG_CONTENT.fire = {
       tip: "Learn your panel's normal screen on day one. Then any change jumps out at you."
     },
     {
-      id: "alarm", title: "Fire alarm goes off",
+      id: "alarm", mode: "do", title: "Fire alarm goes off",
       symptom: "Horns are sounding and strobes are flashing.",
       loto: false,
       steps: [
@@ -136,7 +136,7 @@ window.TG_CONTENT.fire = {
       tip: "Contractors doing dusty or hot work can set off detectors. Hot work like welding usually needs a permit from your supervisor first."
     },
     {
-      id: "supervisory", title: "Supervisory signal",
+      id: "supervisory", mode: "do", title: "Supervisory signal",
       symptom: "The panel shows a supervisory light, often about a sprinkler valve or air pressure.",
       loto: false,
       steps: [
@@ -152,7 +152,7 @@ window.TG_CONTENT.fire = {
       tip: "A closed sprinkler valve is one of the most common reasons sprinklers fail in a real fire. Supervisory signals matter."
     },
     {
-      id: "head", title: "Sprinkler head leaking or broken",
+      id: "head", mode: "do", title: "Sprinkler head leaking or broken",
       symptom: "A head is dripping, damaged, or spraying water.",
       loto: false,
       steps: [
@@ -188,7 +188,7 @@ window.TG_CONTENT.fire = {
       tip: "Emergency lights are commonly tested monthly for 30 seconds and yearly for 90 minutes. Ask if your site keeps a test log."
     },
     {
-      id: "extinguisher", title: "Monthly fire extinguisher check",
+      id: "extinguisher", mode: "do", title: "Monthly fire extinguisher check",
       symptom: "Your route includes extinguisher checks, or one has been used or is missing.",
       loto: false,
       steps: [

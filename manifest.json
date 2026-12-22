@@ -1,6 +1,6 @@
 {
-  "name": "Tech Guide",
-  "short_name": "Tech Guide",
+  "name": "TekGuide",
+  "short_name": "TekGuide",
   "description": "A plain-language field guide for new maintenance technicians in commercial buildings.",
   "start_url": "./index.html#home",
   "scope": "./",

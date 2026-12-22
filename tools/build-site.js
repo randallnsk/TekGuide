@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const dist = path.join(root, 'dist');
 
 const FILES = ['index.html', 'manifest.json', 'styles.css', 'config.js', 'loader.js', 'service-worker.js',
-  'app.js', 'equipment.js', 'brandsui.js', 'search.js', 'checklist.js',
+  'app.js', 'guide.js', 'equipment.js', 'brandsui.js', 'mybuilding.js', 'search.js', 'checklist.js',
   'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const DIRS = ['photos'];
 
