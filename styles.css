@@ -687,3 +687,40 @@ html.gated .topbar .search, html.gated .bottomnav { display: none !important; }
 .pl-rows dt { font-weight: 700; } .pl-rows dd { margin: 0; }
 .pl-mark { background: #1D4E89; color: #fff; } .pl-mark svg { width: 38px; }
 .pl-mark .y-l { stroke-width: 4; }
+
+/* Practice sheet: always white paper, like a real print */
+.pl-view { margin-top: 12px; border-radius: 8px; background: #fff; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.pl-view.big { max-height: min(48vh, 560px); }
+.pl-floor { display: block; width: 100%; height: auto; color: #14181A; --c-hvac: #0A6E8F; --c-plumb: #187A43; --c-elec: #A85400; --c-fire: #C3281F; }
+.pl-view.big .pl-floor { width: 1080px; max-width: none; }
+.pl-floor .pp { fill: #fff; stroke: none; }
+.pl-floor path, .pl-floor circle, .pl-floor rect, .pl-floor ellipse { stroke-linejoin: round; }
+.fl-base { color: #6B7377; } .fl-base .b, .fl-base .v, .fl-base .w, .fl-base .g { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.fl-base .w { stroke-width: 7; } .fl-base .v { stroke-width: 4; } .fl-base .g { stroke-width: .8; stroke-dasharray: 14 4 3 4; }
+.fl-base .bf { fill: #fff; stroke: currentColor; stroke-width: 1.2; } .fl-base .c { fill: currentColor; }
+.pl-floor text { font-family: var(--font-body); } .pl-floor .n { fill: #4E565A; font-size: 11.5px; } .pl-floor .fl-no { fill: #14181A; font-size: 28px; font-weight: 700; }
+.fl-base .s { fill: #4E565A; font-size: 11px; }
+.fl-art { color: var(--ink); } .fl-art .k, .fl-art .h, .fl-art .sn { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.fl-art .f { fill: #fff; stroke: currentColor; stroke-width: 1.7; } .fl-art .x { fill: currentColor; stroke: currentColor; } .fl-art .pp { fill: #fff; stroke: none; }
+.fl-art .h { stroke-dasharray: 6 4; } .fl-art .sn { stroke-width: 3; }
+.fl-art .t { fill: currentColor; font-size: 13px; font-weight: 700; } .fl-art .s { fill: currentColor; font-size: 11px; font-weight: 700; } .fl-art .ss { fill: currentColor; font-size: 20px; font-weight: 700; }
+.fl-art .cw .k { stroke-dasharray: 16 4 2 4; } .fl-art .hw .k { stroke-dasharray: 16 4 2 4 2 4; } .fl-art .hr .k { stroke-dasharray: 16 4 2 4 2 4 2 4; }
+.fl-hit { fill: #FFC21A; fill-opacity: 0; stroke: none; cursor: pointer; } .fl-hit:hover { fill-opacity: .18; }
+.fl-hit[aria-pressed="true"] { fill-opacity: .32; stroke: #14181A; stroke-width: 2.5; }
+.fl-hit:focus { outline: none; } .fl-hit:focus-visible { stroke: #14181A; stroke-width: 3; stroke-dasharray: 4 3; }
+.pl-card { margin-top: 12px; padding: 16px; border-radius: var(--radius); background: var(--surface-2); display: grid; gap: 12px; } .pl-card h3 { font-size: 21px; line-height: 1.15; }
+.pl-pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: start; } .pl-pair.one { grid-template-columns: minmax(0, 220px); }
+.pl-pair figure { margin: 0; } .pl-pair figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.pl-shot { aspect-ratio: 1; display: grid; place-items: center; border-radius: 8px; background: #fff; color: var(--sys); overflow: hidden; } .pl-shot > svg { width: 88%; height: auto; } .pl-shot.real { aspect-ratio: 3 / 2; background: var(--surface); }
+.pl-pair:not(.one) .pl-shot:not(.real) { background: #fff; color: #14181A; --surface-2: #fff; } .pl-shot.real img { width: 100%; height: 100%; object-fit: contain; display: block; } .pl-shot.real .eq-svg { width: 100%; }
+.pl-pair.one .pl-shot { aspect-ratio: 3 / 2; color: #14181A; --surface-2: #fff; } .pl-card .btn { justify-self: start; }
+.fl-art .du { fill: #CFE6F5; stroke: #0A5F8F; stroke-width: 1.7; } .fl-art .vb { fill: #FAD3CC; stroke: #C3281F; stroke-width: 2.2; } .fl-art .ct { stroke: #2C8A3C; stroke-width: 2.4; }
+.fl-art .cw .k { stroke: #0A5F9E; } .fl-art .hw .k { stroke: #C3281F; } .fl-art .hr .k { stroke: #A85400; }
+.pl-iso { display: block; width: 100%; height: auto; font-family: var(--font-body); } .pl-iso path { stroke-linejoin: round; stroke-width: 1; }
+.pl-iso .fl { fill: #F1F3F2; stroke: #9AA3A6; } .pl-iso .wl { fill: #DDE2E2; stroke: #9AA3A6; } .pl-iso .wi { fill: #C9D0D1; fill-opacity: .75; stroke: #7D878A; }
+.pl-iso .n { fill: #4E565A; font-size: 12px; } .pl-iso .lb { fill: #14181A; font-size: 15px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.i-sup path { stroke: #0A4E78; } .i-sup .s1 { fill: #4E9CCB; } .i-sup .s2 { fill: #3580AF; } .i-sup .s3 { fill: #8CC5E6; }
+.i-vav path { stroke: #8E1C15; } .i-vav .s1 { fill: #D9483B; } .i-vav .s2 { fill: #B5342A; } .i-vav .s3 { fill: #F08A7E; }
+.i-ahu path { stroke: #4A5357; } .i-ahu .s1 { fill: #98A3A7; } .i-ahu .s2 { fill: #7C878B; } .i-ahu .s3 { fill: #C3CBCD; }
+.i-flex path { stroke: #6B7377; stroke-dasharray: 2 2; } .i-flex .s1 { fill: #C6CCCE; } .i-flex .s2 { fill: #AEB6B9; } .i-flex .s3 { fill: #E2E6E7; }
+.pl-iso .dr { stroke: #6B7377; stroke-width: 6; fill: none; } .i-ct { fill: none; stroke: #2C8A3C; stroke-width: 2.4 !important; } .i-t { fill: #FFC21A; stroke: #14181A; } .i-tt { fill: #14181A; font-size: 11px; font-weight: 700; }

@@ -6,7 +6,8 @@
   if (!D) return;
   var f = function (s) { return TG.fmt(s, null); };
   var filter = 'all';
-  var TABS = [['read', 'How to read'], ['symbols', 'Symbols'], ['sheets', 'Sheets'], ['abbr', 'Short words']];
+  var F = D.floor, trade = 'hvac', picked = 0, big = true;
+  var TABS = [['read', 'How to read'], ['floor', 'Practice'], ['symbols', 'Symbols'], ['sheets', 'Sheets'], ['abbr', 'Short words']].filter(function (t) { return F || t[0] !== 'floor'; }); // saved older guides have no practice sheet
 
   function head(t) { return '<div class="section-head"><h2>' + t + '</h2></div>'; }
   function rows(list) {
@@ -45,13 +46,65 @@
       }).join('');
   }
 
+  // ---------- practice sheet: tap a symbol, see it next to the real thing ----------
+  function floor() {
+    var S = F.sheets[trade];
+    return '<p class="lead">' + f('A made-up clinic floor, drawn like a real set. Tap a symbol to see it next to the real thing.') + '</p>' +
+      '<div class="pl-chips pl-trades" role="group" aria-label="Pick a sheet">' + F.order.map(function (id) {
+        return '<button type="button" data-plsheet="' + id + '" aria-pressed="' + (id === trade) + '">' + (id === 'fire' ? 'Fire' : TG.esc(TG.sys(id).name)) + '</button>';
+      }).join('') + '<button type="button" data-plzoom>' + (big ? 'See whole sheet' : 'Zoom in') + '</button></div>' +
+      '<div class="pl-view' + (big ? ' big' : '') + '" data-sheet="' + trade + '" tabindex="0" role="region" aria-label="' + TG.esc(S.title.toLowerCase()) + ', scrolls both ways"><svg class="pl-floor" viewBox="0 0 1000 680" style="--ink:' + S.color + '">' +
+        '<rect width="1000" height="680" class="pp"/><g class="fl-base">' + F.base + '</g><g class="fl-art">' + S.art + '</g>' + titleBlock(S) +
+        S.items.map(function (it, i) {
+          return '<rect class="fl-hit" role="button" tabindex="0" data-plitem="' + i + '" aria-label="' + TG.esc(it[0]) + '" aria-pressed="' + (i === picked) + '" rx="6" x="' + (it[1] - it[3] / 2) + '" y="' + (it[2] - it[4] / 2) + '" width="' + it[3] + '" height="' + it[4] + '"/>';
+        }).join('') + '</svg></div>' +
+      '<div id="pl-card" aria-live="polite">' + card() + '</div>' +
+      (trade === 'hvac' ? head('Same floor in 3D') + '<div class="pl-view"><svg class="pl-iso" viewBox="60 60 860 528" role="img" aria-label="Cutaway of the same made-up floor: the air handler, main duct, three VAV boxes, flexible ducts and diffusers">' + F.iso + '</svg></div><p class="tab-note pl-gap">This is what the flat lines mean. The main duct runs above the hallway ceiling, VAV boxes branch off it, and soft duct drops to each diffuser. Return grilles and exhaust are left out to keep it clear.</p>' : '') +
+      head('Find it on this sheet') + '<div class="pl-chips">' + S.items.map(function (it, i) {
+        return '<button type="button" data-plfind="' + i + '" aria-pressed="' + (i === picked) + '">' + TG.esc(it[0]) + '</button>';
+      }).join('') + '</div><p class="tab-note pl-gap">Not a real building. Offices draw symbols in different ways, so check the legend in your set. The colors here work like a highlighter. Many real prints are black and white.</p>';
+  }
+  function titleBlock(S) {
+    return '<g class="fl-base"><path class="b" d="M4 4H996V676H4ZM4 612H996M130 612V676M330 612V676M650 612V676M860 612V676"/>' +
+      '<circle class="b" cx="50" cy="644" r="20"/><path class="b" d="M50 664V624M43 634L50 624L57 634"/><text class="n" x="90" y="650" text-anchor="middle">N</text>' +
+      '<path class="b" d="M160 652H300M160 645V659M230 645V659M300 645V659"/><text class="n" x="160" y="637" text-anchor="middle">0</text><text class="n" x="230" y="637" text-anchor="middle">10 ft</text><text class="n" x="300" y="637" text-anchor="middle">20 ft</text>' +
+      '<text class="n" x="490" y="636" text-anchor="middle">NOTE</text>' + wrap(S.note).map(function (l, i) { return '<text class="s" x="490" y="' + (652 + i * 14) + '" text-anchor="middle">' + l + '</text>'; }).join('') +
+      '<text class="n" x="755" y="640" text-anchor="middle">SAMPLE CLINIC, FLOOR 1</text><text class="s" x="755" y="658" text-anchor="middle">' + S.title + '</text>' +
+      '<text class="fl-no" x="928" y="654" text-anchor="middle">' + S.no + '</text></g>';
+  }
+  function wrap(s) { var out = ['']; s.split(' ').forEach(function (w) { var l = out[out.length - 1]; if ((l + w).length > 38) out.push(w); else out[out.length - 1] = l ? l + ' ' + w : w; }); return out; }
+  function card() {
+    var it = F.sheets[trade].items[picked], ref = it[5].split(':'), key = it[6];
+    var boxed = ref[0] === 'tag';
+    var sym = boxed ? { svg: '<rect class="y-l" x="8" y="14" width="64" height="28"/><text class="y-t" font-size="15" x="40" y="33" text-anchor="middle">' + ref[1] + '</text>' } : D.groups.filter(function (g) { return g.id === ref[0]; })[0].items[+ref[1]];
+    var ex = key && ((window.TG_EXAMPLES || {})[key] || [])[0], c = ex && ex.credit;
+    var real = ex ? '<img src="' + TG.esc(ex.src) + '" alt="' + TG.esc(ex.caption) + '">' : key ? TG.equip.drawing(key, it[0]) : '';
+    return '<article class="pl-card" style="--sys:' + F.sheets[trade].color + '"><h3>' + TG.esc(it[0]) + '</h3><p>' + TG.esc(it[7]) + '</p>' +
+      '<div class="pl-pair' + (real ? '' : ' one') + '"><figure><div class="pl-shot"><svg viewBox="0 0 80 56" aria-hidden="true">' + sym.svg + '</svg></div><figcaption>' + (boxed ? 'On this sheet: a label' : 'Common symbol: ' + TG.esc(sym.n)) + '</figcaption></figure>' +
+      (real ? '<figure><div class="pl-shot real">' + real + '</div><figcaption>' + (ex ? 'Real one' : 'Labeled drawing') +
+        (c ? '<span class="eq-credit">Photo: ' + TG.esc(c.author) + ', <a href="' + TG.esc(c.licenseUrl) + '" target="_blank" rel="noopener">' + TG.esc(c.license) + '</a>, via <a href="' + TG.esc(c.source) + '" target="_blank" rel="noopener">Wikimedia Commons</a>' + (c.changes ? '. ' + TG.esc(c.changes) : '') + '</span>' : '') + '</figcaption></figure>' : '') + '</div>' +
+      (key ? '<button type="button" class="btn ghost sm eq-open" data-eq="' + key + '">Open the full guide</button>' : '') + '</article>';
+  }
+  function redraw() { var b = document.getElementById('plans-floor'); if (b) { b.innerHTML = floor(); center(); } }
+  function center(smooth) {
+    var v = document.querySelector('.pl-view'), it = F.sheets[trade].items[picked]; if (!v || !v.offsetWidth) return;
+    var k = v.scrollWidth / 1000;
+    v.scrollTo({ left: it[1] * k - v.clientWidth / 2, top: it[2] * k - v.clientHeight / 2, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+  }
+  function pick(i, move) {
+    picked = i;
+    document.querySelectorAll('[data-plitem],[data-plfind]').forEach(function (e) { e.setAttribute('aria-pressed', +(e.getAttribute('data-plitem') || e.getAttribute('data-plfind')) === i); });
+    document.getElementById('pl-card').innerHTML = card();
+    if (move) { center(true); document.querySelector('.pl-view').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  }
+
   function sheets() {
     return '<p class="lead">' + f(D.sheetNote) + '</p>' + head('Go straight to it') + rows(D.where) + head('The letter') + rows(D.letters) + head('The first number') + rows(D.types);
   }
 
   function render() {
     var open = (TG.tabOf && TG.tabOf.plans) || 'read';
-    var body = { read: read(), symbols: symbols(), sheets: sheets(), abbr: '<p class="tab-note">The same letters can mean two things on two trades. Check the abbreviations list in your set.</p>' + rows(D.abbr) };
+    var body = { read: read(), floor: F ? floor() : '', symbols: symbols(), sheets: sheets(), abbr: '<p class="tab-note">The same letters can mean two things on two trades. Check the abbreviations list in your set.</p>' + rows(D.abbr) };
     return TG.band({ back: 'home', title: 'Blueprints', sub: 'How to read as-builts and building drawings.' }) +
       '<nav class="tabs" aria-label="Sections"><div class="wrap">' + TABS.map(function (t) {
         return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === open) + '">' + t[1] + '</button>';
@@ -68,6 +121,15 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-plchip]');
     if (b) show(b.getAttribute('data-plchip'));
+    if ((b = e.target.closest('[data-plsheet]'))) { trade = b.getAttribute('data-plsheet'); picked = 0; redraw(); }
+    if (e.target.closest('[data-plzoom]')) { big = !big; redraw(); }
+    if ((b = e.target.closest('[data-plitem]'))) pick(+b.getAttribute('data-plitem'));
+    if ((b = e.target.closest('[data-plfind]'))) pick(+b.getAttribute('data-plfind'), true);
+    if (e.target.closest('[data-tab="floor"]')) setTimeout(center, 0);
+  });
+  document.addEventListener('keydown', function (e) {
+    var b = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-plitem]');
+    if (b) { e.preventDefault(); pick(+b.getAttribute('data-plitem')); }
   });
 
   function searchItems() {
@@ -77,6 +139,7 @@
     D.steps.forEach(function (s, i) { add('How to', s.title, s.text, 'pl-step-' + i); });
     D.practice.forEach(function (p, i) { add('How to', 'Blueprints: ' + p.title.toLowerCase(), p.steps.join(' '), 'pl-try-' + i); });
     D.groups.forEach(function (g) { g.items.forEach(function (s, i) { add('Symbol', s.n + ' symbol', s.d + ' blueprint drawing', 'sym-' + g.id + '-' + i); }); });
+    if (F) add('How to', 'Practice blueprint', 'Sample floor plan. Tap symbols on HVAC, plumbing, electrical and fire sheets and compare with the real equipment.', 'plans-floor');
     add('Short words', 'Blueprint abbreviations', D.abbr.map(function (r) { return r.join(' '); }).join('. '), 'plans-abbr');
     return out;
   }

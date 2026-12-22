@@ -209,7 +209,7 @@
   window.addEventListener('hashchange', close);
 
   TG.equip = {
-    open: open, close: close, thumb: thumb,
+    open: open, close: close, thumb: thumb, drawing: drawing,
     hasPhoto: function (key) {
       var E = window.TG_EXAMPLES || {};
       return !!((TG.building && TG.building.photosFor(key).length) || (B.photos && B.photos[key] && B.photos[key].length) || (E[key] && E[key].length));
