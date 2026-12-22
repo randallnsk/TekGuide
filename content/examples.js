@@ -242,5 +242,83 @@ window.TG_EXAMPLES = {
         "changes": "Resized."
       }
     }
+  ],
+  "electrical/breaker": [
+    {
+      "src": "photos/ex-electrical-breaker.jpg",
+      "caption": "Large molded case breaker, 630 amps. The handle shows on, off or tripped.",
+      "credit": {
+        "author": "Balurbala",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:630_Amps_Molded_Case_Circuit_Breaker.jpg",
+        "changes": "Resized."
+      }
+    }
+  ],
+  "electrical/lighting": [
+    {
+      "src": "photos/ex-electrical-lighting.jpg",
+      "caption": "Fluorescent ceiling light with a metal grid cover.",
+      "credit": {
+        "author": "Georg Pik",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Fluorescent_light_fixture.JPG",
+        "changes": "Resized."
+      }
+    }
+  ],
+  "electrical/starter": [
+    {
+      "src": "photos/ex-electrical-starter.jpg",
+      "caption": "Inside a 3-phase motor starter: overload relay with its dial at the top, contactor below.",
+      "credit": {
+        "author": "Suyash.dwivedi",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Inside_3_phase_motor_starter.jpg",
+        "changes": "Resized."
+      }
+    }
+  ],
+  "fire/ext": [
+    {
+      "src": "photos/ex-fire-ext.jpg",
+      "caption": "10 lb CO2 extinguisher. It has a wide horn and no pressure gauge.",
+      "credit": {
+        "author": "Firetech117",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:10lb._CO2_Fire_Extinguisher.jpg",
+        "changes": "Resized."
+      }
+    }
+  ],
+  "fire/heads": [
+    {
+      "src": "photos/ex-fire-heads.jpg",
+      "caption": "Sprinkler head. The liquid in the glass bulb expands with heat and breaks it.",
+      "credit": {
+        "author": "Trinidade",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fire_Sprinkler.jpg",
+        "changes": "Resized."
+      }
+    }
+  ],
+  "fire/notify": [
+    {
+      "src": "photos/ex-fire-notify.jpg",
+      "caption": "Fire alarm horn and strobe: it makes noise and flashes.",
+      "credit": {
+        "author": "Ben Schumin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Simplex_TrueAlert_horn_and_strobe.jpg",
+        "changes": "Resized."
+      }
+    }
   ]
 };
