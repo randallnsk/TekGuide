@@ -88,6 +88,8 @@
   /* ---------- shared bits ---------- */
   var DISCLAIMER = '<p class="disclaimer">General training guide for new technicians. Always follow your building\'s written procedures, the equipment maker\'s instructions and your supervisor. Have a senior tech or safety lead review this guide before relying on it.</p>';
 
+  TG.DISCLAIMER = DISCLAIMER;
+
   // The colored band that opens every page. The top bar and phone status area take the same color.
   TG.band = function (o) {
     return '<header class="band ' + (o.cls || '') + '"><div class="wrap">' +
@@ -149,6 +151,7 @@
         (TG.building ? TG.building.homeTile() : '') +
         '<a class="brand-tile" href="#brands"><span class="brand-tile-mark">A–Z</span>' +
           '<div><strong>Brand directory</strong><span>Tech support numbers and manuals for ' + ((window.TG_BRANDS && window.TG_BRANDS.list.length) || '') + ' makers.</span></div></a>' +
+        (TG.plans ? TG.plans.homeTile() : '') +
         '<a class="stop-tile" href="#escalate"><span class="octagon">STOP</span>' +
           '<div><strong>Stop &amp; call</strong><span>When to stop and get a senior tech.</span></div></a>' +
         DISCLAIMER +
@@ -156,7 +159,7 @@
   }
 
   // Which tab each system page was left on, so Back returns to the same place.
-  var tabOf = {};
+  var tabOf = TG.tabOf = {};
   function showTab(name) {
     var body = view.querySelector('.sys-body'); if (!body) return;
     var id = body.getAttribute('data-sys'); tabOf[id] = name;
@@ -266,6 +269,7 @@
     var block = el.closest('.block');
     if (block && block.hidden) showTab(block.id.split('-').pop());
     if (el.classList.contains('eq-open') && TG.equip) TG.equip.open(el.getAttribute('data-eq'), el);
+    if (el.closest('[data-plgroup][hidden]')) TG.plans.show('all');
     var parent = el.parentElement && el.parentElement.closest('details');
     if (parent) parent.open = true;
     el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -292,6 +296,7 @@
     else if (s) html = renderSystem(s);
     else if (page === 'rounds' && TG.rounds) html = TG.rounds.render();
     else if (page === 'brands' && TG.brands) html = TG.brands.render();
+    else if (page === 'plans' && TG.plans) html = TG.plans.render();
     else if (page === 'escalate') html = renderEscalate();
     else if (page.split('/')[0] === 'building' && TG.building) html = TG.building.render(page);
     else { page = 'home'; html = renderHome(); }
@@ -304,7 +309,7 @@
       if (a.getAttribute('data-nav') === page.split('/')[0]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (TG.building) TG.building.showNav();
-    var titles = { building: 'My Building · TekGuide', home: 'TekGuide', rounds: 'Daily Rounds · TekGuide', escalate: 'Stop & Call · TekGuide', brands: 'Brands · TekGuide' };
+    var titles = { building: 'My Building · TekGuide', home: 'TekGuide', rounds: 'Daily Rounds · TekGuide', escalate: 'Stop & Call · TekGuide', brands: 'Brands · TekGuide', plans: 'Blueprints · TekGuide' };
     document.title = gd ? gd.g.title + ' · TekGuide' : s ? s.name + ' · TekGuide' : (titles[page.split('/')[0]] || 'TekGuide');
     if (page === 'rounds' && TG.rounds) TG.rounds.bind();
     if (page === 'brands' && TG.brands) TG.brands.bind();

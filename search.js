@@ -40,6 +40,7 @@
       });
     }
     if (TG.building) TG.building.searchItems().forEach(function (b) { b.sys = null; b.target = null; index.push(b); });
+    if (TG.plans) TG.plans.searchItems().forEach(function (b) { index.push(b); });
     var E = window.TG_ESCALATION;
     if (E) {
       E.universal.forEach(function (u, i) {

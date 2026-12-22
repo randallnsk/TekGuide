@@ -5,7 +5,7 @@
   'use strict';
   window.TG_LOADER = true;
   var C = window.TG_CONFIG || {};
-  var APP_FILES = ['app.js', 'guide.js', 'equipment.js', 'brandsui.js', 'mybuilding.js', 'search.js', 'checklist.js'];
+  var APP_FILES = ['app.js', 'guide.js', 'equipment.js', 'brandsui.js', 'mybuilding.js', 'plans.js', 'search.js', 'checklist.js'];
   var KEY_SESSION = 'tg.session', KEY_CONTENT = 'tg.content';
   var GRACE_MS = (C.offlineGraceDays || 3) * 864e5;
   var view = document.getElementById('view');

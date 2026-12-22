@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const dist = path.join(root, 'dist');
 
 const FILES = ['index.html', 'manifest.json', 'styles.css', 'config.js', 'loader.js', 'service-worker.js',
-  'app.js', 'guide.js', 'equipment.js', 'brandsui.js', 'mybuilding.js', 'search.js', 'checklist.js',
+  'app.js', 'guide.js', 'equipment.js', 'brandsui.js', 'mybuilding.js', 'plans.js', 'search.js', 'checklist.js',
   'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const DIRS = ['photos'];
 
@@ -24,7 +24,7 @@ for (const d of DIRS) fs.cpSync(path.join(root, d), path.join(dist, d), { recurs
 for (const f of fs.readdirSync(dist)) {
   if (!f.endsWith('.js')) continue;
   const s = fs.readFileSync(path.join(dist, f), 'utf8');
-  if (/window\.TG_(CONTENT|ROUNDS|ESCALATION|DRAWINGS|MANUALS|BUILDING|EXAMPLES|CODEGUIDES|BRANDS|WIRING)\s*=\s*[{[]/.test(s)) {
+  if (/window\.TG_(CONTENT|ROUNDS|ESCALATION|DRAWINGS|MANUALS|BUILDING|EXAMPLES|CODEGUIDES|BRANDS|WIRING|PLANS)\s*=\s*[{[]/.test(s)) {
     throw new Error('guide data found in public file ' + f);
   }
 }

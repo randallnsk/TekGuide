@@ -9,7 +9,7 @@ const vm = require('vm');
 const root = path.join(__dirname, '..');
 // Order matters only for files that extend an object another file created.
 const FILES = ['hvac', 'plumbing', 'electrical', 'fire-life-safety', 'daily-rounds', 'escalation',
-  'drawings', 'manuals', 'building', 'examples', 'codeguides', 'brands', 'wiring'];
+  'drawings', 'manuals', 'building', 'examples', 'codeguides', 'brands', 'wiring', 'plans'];
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);
