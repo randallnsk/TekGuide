@@ -9,7 +9,7 @@ const vm = require('vm');
 const root = path.join(__dirname, '..');
 // Order matters only for files that extend an object another file created.
 const FILES = ['hvac', 'plumbing', 'electrical', 'fire-life-safety', 'daily-rounds', 'escalation',
-  'drawings', 'manuals', 'building', 'examples', 'codeguides', 'brands'];
+  'drawings', 'manuals', 'building', 'examples', 'codeguides', 'brands', 'wiring'];
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);
@@ -17,6 +17,13 @@ for (const f of FILES) vm.runInContext(fs.readFileSync(path.join(root, 'content'
 
 const data = {};
 for (const [k, v] of Object.entries(sandbox.window)) if (k.startsWith('TG_')) data[k] = v;
+
+// The connection drawings travel inside the bundle, so they stay behind the login and work with no signal.
+const W = data.TG_WIRING;
+W.svg = {};
+for (const v of Object.values(W.byEquipment)) for (const g of v.diagrams) {
+  W.svg[g.file] = fs.readFileSync(path.join(root, 'content', 'wiring', g.file + '.svg'), 'utf8');
+}
 
 // The bundle must survive a JSON round trip exactly (no functions or regexes in content).
 const json = JSON.stringify(data);

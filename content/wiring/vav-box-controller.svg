@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 596" width="1210" height="596" font-family="Arial,sans-serif">
+<style>.cV24{stroke:#ff922b;fill:#ff922b}.cC24{stroke:#b197fc;fill:#b197fc}.cSIG{stroke:#22d3ee;fill:#22d3ee}.cCOM{stroke:#f783ac;fill:#f783ac}.w{fill:none;stroke-width:3;stroke-linejoin:round}.cSAFE.w{stroke-dasharray:7 5}.n{fill:#171d21;stroke:#3b4954}.t{fill:#e7ecef;font-size:13px;text-anchor:middle}.s{font-size:11px;stroke:none}.e{text-anchor:end}.k{fill:#c5ced4;font-size:13px;stroke:none}</style>
+<rect width="100%" height="100%" fill="#0f1316"/>
+<text x="30" y="34" fill="#e7ecef" font-size="22" font-weight="700">VAV Box Controller: what connects to what</text>
+<text x="30" y="56" fill="#8d9ba5" font-size="13">General example, not a terminal-by-terminal diagram. Not every ground or fuse is shown. Go by the unit's own diagram, and lock out first.</text>
+<path class="w cV24" d="M280 106 L298 106 L298 191 L480 191"/>
+<circle class="cV24" cx="480" cy="191" r="3"/>
+<text class="s e cV24" x="474" y="186">24 V</text>
+<path class="w cC24" d="M280 128 L304 128 L304 202 L480 202"/>
+<circle class="cC24" cx="480" cy="202" r="3"/>
+<path class="w cSIG" d="M280 213 L323 213 L323 213 L480 213"/>
+<circle class="cSIG" cx="480" cy="213" r="3"/>
+<text class="s e cSIG" x="474" y="208">temp</text>
+<path class="w cSIG" d="M280 309 L348 309 L348 224 L480 224"/>
+<circle class="cSIG" cx="480" cy="224" r="3"/>
+<text class="s e cSIG" x="474" y="219">flow</text>
+<path class="w cSIG" d="M280 405 L374 405 L374 235 L480 235"/>
+<circle class="cSIG" cx="480" cy="235" r="3"/>
+<text class="s e cSIG" x="474" y="230">DAT</text>
+<path class="w cV24" d="M730 188 L748 188 L748 100 L930 100"/>
+<circle class="cV24" cx="930" cy="100" r="3"/>
+<text class="s e cV24" x="924" y="95">cmd</text>
+<path class="w cC24" d="M730 196 L754 196 L754 117 L930 117"/>
+<circle class="cC24" cx="930" cy="117" r="3"/>
+<path class="w cSIG" d="M730 204 L760 204 L760 133 L930 133"/>
+<circle class="cSIG" cx="930" cy="133" r="3"/>
+<path class="w cV24" d="M730 213 L771 213 L771 202 L930 202"/>
+<circle class="cV24" cx="930" cy="202" r="3"/>
+<path class="w cSIG" d="M730 221 L777 221 L777 224 L930 224"/>
+<circle class="cSIG" cx="930" cy="224" r="3"/>
+<path class="w cV24" d="M730 229 L798 229 L798 309 L930 309"/>
+<circle class="cV24" cx="930" cy="309" r="3"/>
+<path class="w cCOM" d="M730 237 L824 237 L824 405 L930 405"/>
+<circle class="cCOM" cx="930" cy="405" r="3"/>
+<text class="s e cCOM" x="924" y="400">network</text>
+<rect class="n" x="30" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="114">24 VAC Class 2</text>
+<text class="t" x="155" y="130">transformer</text>
+<rect class="n" x="30" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="210">Room sensor</text>
+<text class="t" x="155" y="226">(temp, setpoint)</text>
+<rect class="n" x="30" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="306">Airflow sensor</text>
+<text class="t" x="155" y="322">(differential pressure)</text>
+<rect class="n" x="30" y="372" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="402">Discharge air</text>
+<text class="t" x="155" y="418">temp sensor</text>
+<rect class="n" x="480" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="218">VAV controller (DDC)</text>
+<rect class="n" x="930" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="114">Damper actuator</text>
+<text class="t" x="1055" y="130">(floating or 0-10 V)</text>
+<rect class="n" x="930" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="210">Reheat valve actuator or</text>
+<text class="t" x="1055" y="226">electric heat relay</text>
+<rect class="n" x="930" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="306">Fan relay</text>
+<text class="t" x="1055" y="322">(series / parallel boxes)</text>
+<rect class="n" x="930" y="372" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="402">BACnet MS/TP network</text>
+<text class="t" x="1055" y="418">to BAS</text>
+<text x="30" y="498" fill="#e7ecef" font-size="14" font-weight="700">Line colors in this drawing only. Real wire colors are different.</text>
+<path class="w cV24" style="stroke-width:4" d="M30 522L74 522"/>
+<text class="k" x="84" y="526">24 V hot (orange)</text>
+<path class="w cC24" style="stroke-width:4" d="M430 522L474 522"/>
+<text class="k" x="484" y="526">24 V common (violet)</text>
+<path class="w cSIG" style="stroke-width:4" d="M830 522L874 522"/>
+<text class="k" x="884" y="526">Control signal (cyan)</text>
+<path class="w cCOM" style="stroke-width:4" d="M30 546L74 546"/>
+<text class="k" x="84" y="550">Network / comms (pink)</text>
+</svg>

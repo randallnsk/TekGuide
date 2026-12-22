@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 500" width="1660" height="500" font-family="Arial,sans-serif">
+<style>.cL1{stroke:#ff6b6b;fill:#ff6b6b}.cL2{stroke:#ffd43b;fill:#ffd43b}.cL3{stroke:#4dabf7;fill:#4dabf7}.cN{stroke:#adb5bd;fill:#adb5bd}.cG{stroke:#40c057;fill:#40c057}.w{fill:none;stroke-width:3;stroke-linejoin:round}.cSAFE.w{stroke-dasharray:7 5}.n{fill:#171d21;stroke:#3b4954}.t{fill:#e7ecef;font-size:13px;text-anchor:middle}.s{font-size:11px;stroke:none}.e{text-anchor:end}.k{fill:#c5ced4;font-size:13px;stroke:none}</style>
+<rect width="100%" height="100%" fill="#0f1316"/>
+<text x="30" y="34" fill="#e7ecef" font-size="22" font-weight="700">Electrical Panelboard: what connects to what</text>
+<text x="30" y="56" fill="#8d9ba5" font-size="13">General example, not a terminal-by-terminal diagram. Not every ground or fuse is shown. Go by the unit's own diagram, and lock out first.</text>
+<path class="w cL1" d="M280 97 L340 97 L340 100 L480 100"/>
+<circle class="cL1" cx="480" cy="100" r="3"/>
+<text class="s e cL1" x="474" y="95">L1-L3</text>
+<path class="w cL2" d="M280 110 L346 110 L346 117 L480 117"/>
+<circle class="cL2" cx="480" cy="117" r="3"/>
+<path class="w cL3" d="M280 123 L352 123 L352 133 L480 133"/>
+<circle class="cL3" cx="480" cy="133" r="3"/>
+<path class="w cL1" d="M730 100 L790 100 L790 100 L930 100"/>
+<circle class="cL1" cx="930" cy="100" r="3"/>
+<path class="w cL2" d="M730 117 L796 117 L796 117 L930 117"/>
+<circle class="cL2" cx="930" cy="117" r="3"/>
+<path class="w cL3" d="M730 133 L802 133 L802 133 L930 133"/>
+<circle class="cL3" cx="930" cy="133" r="3"/>
+<path class="w cN" d="M280 136 L290 136 L290 358 L918 358 L918 213 L930 213"/>
+<circle class="cN" cx="930" cy="213" r="3"/>
+<text class="s e cN" x="924" y="208">neutral</text>
+<path class="w cG" d="M280 309 L293 309 L293 366 L915 366 L915 309 L930 309"/>
+<circle class="cG" cx="930" cy="309" r="3"/>
+<text class="s e cG" x="924" y="304">ground</text>
+<path class="w cL1" d="M1180 93 L1198 93 L1198 97 L1380 97"/>
+<circle class="cL1" cx="1380" cy="97" r="3"/>
+<path class="w cL2" d="M1180 102 L1204 102 L1204 110 L1380 110"/>
+<circle class="cL2" cx="1380" cy="110" r="3"/>
+<path class="w cL3" d="M1180 112 L1210 112 L1210 123 L1380 123"/>
+<circle class="cL3" cx="1380" cy="123" r="3"/>
+<path class="w cL1" d="M1180 121 L1217 121 L1217 202 L1380 202"/>
+<circle class="cL1" cx="1380" cy="202" r="3"/>
+<path class="w cL1" d="M1180 131 L1233 131 L1233 298 L1380 298"/>
+<circle class="cL1" cx="1380" cy="298" r="3"/>
+<path class="w cL2" d="M1180 140 L1239 140 L1239 320 L1380 320"/>
+<circle class="cL2" cx="1380" cy="320" r="3"/>
+<path class="w cN" d="M1180 213 L1255 213 L1255 224 L1380 224"/>
+<circle class="cN" cx="1380" cy="224" r="3"/>
+<path class="w cG" d="M1180 309 L1274 309 L1274 136 L1380 136"/>
+<circle class="cG" cx="1380" cy="136" r="3"/>
+<rect class="n" x="30" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="114">Utility service /</text>
+<text class="t" x="155" y="130">feeder (3-phase, 4-wire)</text>
+<rect class="n" x="30" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="306">Ground / neutral</text>
+<text class="t" x="155" y="322">bonding (main only)</text>
+<rect class="n" x="480" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="122">Main breaker or lugs</text>
+<rect class="n" x="930" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="122">Phase bus A / B / C</text>
+<rect class="n" x="930" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="218">Neutral bar</text>
+<rect class="n" x="930" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="314">Ground bar</text>
+<rect class="n" x="1380" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="114">3-pole breaker</text>
+<text class="t" x="1505" y="130">(motor, RTU)</text>
+<rect class="n" x="1380" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="210">1-pole breaker</text>
+<text class="t" x="1505" y="226">(lighting, receptacles)</text>
+<rect class="n" x="1380" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="306">2-pole breaker</text>
+<text class="t" x="1505" y="322">(240 V loads)</text>
+<text x="30" y="402" fill="#e7ecef" font-size="14" font-weight="700">Line colors in this drawing only. Real wire colors are different.</text>
+<path class="w cL1" style="stroke-width:4" d="M30 426L74 426"/>
+<text class="k" x="84" y="430">L1 line (red)</text>
+<path class="w cL2" style="stroke-width:4" d="M430 426L474 426"/>
+<text class="k" x="484" y="430">L2 line (yellow)</text>
+<path class="w cL3" style="stroke-width:4" d="M830 426L874 426"/>
+<text class="k" x="884" y="430">L3 line (blue)</text>
+<path class="w cN" style="stroke-width:4" d="M30 450L74 450"/>
+<text class="k" x="84" y="454">Neutral / common (gray)</text>
+<path class="w cG" style="stroke-width:4" d="M430 450L474 450"/>
+<text class="k" x="484" y="454">Ground (green)</text>
+</svg>

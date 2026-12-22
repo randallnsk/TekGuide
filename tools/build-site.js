@@ -24,7 +24,7 @@ for (const d of DIRS) fs.cpSync(path.join(root, d), path.join(dist, d), { recurs
 for (const f of fs.readdirSync(dist)) {
   if (!f.endsWith('.js')) continue;
   const s = fs.readFileSync(path.join(dist, f), 'utf8');
-  if (/window\.TG_(CONTENT|ROUNDS|ESCALATION|DRAWINGS|MANUALS|BUILDING|EXAMPLES|CODEGUIDES|BRANDS)\s*=\s*[{[]/.test(s)) {
+  if (/window\.TG_(CONTENT|ROUNDS|ESCALATION|DRAWINGS|MANUALS|BUILDING|EXAMPLES|CODEGUIDES|BRANDS|WIRING)\s*=\s*[{[]/.test(s)) {
     throw new Error('guide data found in public file ' + f);
   }
 }

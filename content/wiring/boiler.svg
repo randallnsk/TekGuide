@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" width="1660" height="620" font-family="Arial,sans-serif">
+<style>.cL1{stroke:#ff6b6b;fill:#ff6b6b}.cN{stroke:#adb5bd;fill:#adb5bd}.cG{stroke:#40c057;fill:#40c057}.cV24{stroke:#ff922b;fill:#ff922b}.cC24{stroke:#b197fc;fill:#b197fc}.cSIG{stroke:#22d3ee;fill:#22d3ee}.cSAFE{stroke:#ffffff;fill:#ffffff}.w{fill:none;stroke-width:3;stroke-linejoin:round}.cSAFE.w{stroke-dasharray:7 5}.n{fill:#171d21;stroke:#3b4954}.t{fill:#e7ecef;font-size:13px;text-anchor:middle}.s{font-size:11px;stroke:none}.e{text-anchor:end}.k{fill:#c5ced4;font-size:13px;stroke:none}</style>
+<rect width="100%" height="100%" fill="#0f1316"/>
+<text x="30" y="34" fill="#e7ecef" font-size="22" font-weight="700">Boiler: what connects to what</text>
+<text x="30" y="56" fill="#8d9ba5" font-size="13">General example, not a terminal-by-terminal diagram. Not every ground or fuse is shown. Go by the unit's own diagram, and lock out first.</text>
+<path class="w cL1" d="M280 106 L340 106 L340 106 L480 106"/>
+<circle class="cL1" cx="480" cy="106" r="3"/>
+<text class="s e cL1" x="474" y="101">L1 / N</text>
+<path class="w cN" d="M280 128 L346 128 L346 128 L480 128"/>
+<circle class="cN" cx="480" cy="128" r="3"/>
+<path class="w cL1" d="M730 117 L752 117 L752 289 L730 289"/>
+<circle class="cL1" cx="730" cy="289" r="3"/>
+<path class="w cN" d="M730 133 L762 133 L762 302 L730 302"/>
+<circle class="cN" cx="730" cy="302" r="3"/>
+<path class="w cL1" d="M730 100 L772 100 L772 202 L730 202"/>
+<circle class="cL1" cx="730" cy="202" r="3"/>
+<path class="w cV24" d="M730 315 L818 315 L818 117 L930 117"/>
+<circle class="cV24" cx="930" cy="117" r="3"/>
+<text class="s e cV24" x="924" y="112">24 V</text>
+<path class="w cC24" d="M730 328 L824 328 L824 133 L930 133"/>
+<circle class="cC24" cx="930" cy="133" r="3"/>
+<path class="w cSAFE" d="M730 224 L748 224 L748 100 L930 100"/>
+<circle class="cSAFE" cx="930" cy="100" r="3"/>
+<text class="s e cSAFE" x="924" y="95">limits</text>
+<path class="w cSIG" d="M1180 213 L1202 213 L1202 108 L1180 108"/>
+<circle class="cSIG" cx="1180" cy="108" r="3"/>
+<text class="s cSIG" x="1207" y="160">call for heat</text>
+<path class="w cL1" d="M1180 92 L1198 92 L1198 100 L1380 100"/>
+<circle class="cL1" cx="1380" cy="100" r="3"/>
+<path class="w cN" d="M1180 100 L1204 100 L1204 117 L1380 117"/>
+<circle class="cN" cx="1380" cy="117" r="3"/>
+<path class="w cV24" d="M1180 117 L1223 117 L1223 213 L1380 213"/>
+<circle class="cV24" cx="1380" cy="213" r="3"/>
+<text class="s e cV24" x="1374" y="208">valve</text>
+<path class="w cL1" d="M1180 125 L1212 125 L1212 298 L1180 298"/>
+<circle class="cL1" cx="1180" cy="298" r="3"/>
+<path class="w cSIG" d="M1180 320 L1274 320 L1274 309 L1380 309"/>
+<circle class="cSIG" cx="1380" cy="309" r="3"/>
+<text class="s e cSIG" x="1374" y="304">spark</text>
+<path class="w cL1" d="M1180 133 L1244 133 L1244 394 L1380 394"/>
+<circle class="cL1" cx="1380" cy="394" r="3"/>
+<path class="w cN" d="M1180 141 L1250 141 L1250 416 L1380 416"/>
+<circle class="cN" cx="1380" cy="416" r="3"/>
+<path class="w cG" d="M280 405 L290 405 L290 454 L1368 454 L1368 133 L1380 133"/>
+<circle class="cG" cx="1380" cy="133" r="3"/>
+<text class="s e cG" x="1374" y="128">ground</text>
+<rect class="n" x="30" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="114">120 V supply</text>
+<text class="t" x="155" y="130">(L1, neutral, ground)</text>
+<rect class="n" x="30" y="372" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="410">Ground</text>
+<rect class="n" x="480" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="122">Service switch + fuse</text>
+<rect class="n" x="480" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="210">Limit chain: high limit,</text>
+<text class="t" x="605" y="226">low-water cutoff, flow</text>
+<rect class="n" x="480" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="314">24 V transformer</text>
+<rect class="n" x="930" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="114">Burner control /</text>
+<text class="t" x="1055" y="130">flame safeguard</text>
+<rect class="n" x="930" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="210">Operating control /</text>
+<text class="t" x="1055" y="226">thermostat</text>
+<rect class="n" x="930" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="314">Ignition transformer</text>
+<rect class="n" x="1380" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="122">Blower motor</text>
+<rect class="n" x="1380" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="218">Gas valve(s)</text>
+<rect class="n" x="1380" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="314">Spark / ignitor</text>
+<rect class="n" x="1380" y="372" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="410">Boiler pump</text>
+<text x="30" y="498" fill="#e7ecef" font-size="14" font-weight="700">Line colors in this drawing only. Real wire colors are different.</text>
+<path class="w cL1" style="stroke-width:4" d="M30 522L74 522"/>
+<text class="k" x="84" y="526">L1 line (red)</text>
+<path class="w cN" style="stroke-width:4" d="M430 522L474 522"/>
+<text class="k" x="484" y="526">Neutral / common (gray)</text>
+<path class="w cG" style="stroke-width:4" d="M830 522L874 522"/>
+<text class="k" x="884" y="526">Ground (green)</text>
+<path class="w cV24" style="stroke-width:4" d="M30 546L74 546"/>
+<text class="k" x="84" y="550">24 V hot (orange)</text>
+<path class="w cC24" style="stroke-width:4" d="M430 546L474 546"/>
+<text class="k" x="484" y="550">24 V common (violet)</text>
+<path class="w cSIG" style="stroke-width:4" d="M830 546L874 546"/>
+<text class="k" x="884" y="550">Control signal (cyan)</text>
+<path class="w cSAFE" style="stroke-width:4" d="M30 570L74 570"/>
+<text class="k" x="84" y="574">Safety interlock (white, dashed)</text>
+</svg>

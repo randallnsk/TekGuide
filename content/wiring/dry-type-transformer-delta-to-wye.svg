@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 404" width="1660" height="404" font-family="Arial,sans-serif">
+<style>.cL1{stroke:#ff6b6b;fill:#ff6b6b}.cL2{stroke:#ffd43b;fill:#ffd43b}.cL3{stroke:#4dabf7;fill:#4dabf7}.cN{stroke:#adb5bd;fill:#adb5bd}.cG{stroke:#40c057;fill:#40c057}.w{fill:none;stroke-width:3;stroke-linejoin:round}.cSAFE.w{stroke-dasharray:7 5}.n{fill:#171d21;stroke:#3b4954}.t{fill:#e7ecef;font-size:13px;text-anchor:middle}.s{font-size:11px;stroke:none}.e{text-anchor:end}.k{fill:#c5ced4;font-size:13px;stroke:none}</style>
+<rect width="100%" height="100%" fill="#0f1316"/>
+<text x="30" y="34" fill="#e7ecef" font-size="22" font-weight="700">Dry-Type Transformer (Delta to Wye): what connects to what</text>
+<text x="30" y="56" fill="#8d9ba5" font-size="13">General example, not a terminal-by-terminal diagram. Not every ground or fuse is shown. Go by the unit's own diagram, and lock out first.</text>
+<path class="w cL1" d="M280 100 L340 100 L340 100 L480 100"/>
+<circle class="cL1" cx="480" cy="100" r="3"/>
+<text class="s e cL1" x="474" y="95">L1-L3</text>
+<path class="w cL2" d="M280 117 L346 117 L346 117 L480 117"/>
+<circle class="cL2" cx="480" cy="117" r="3"/>
+<path class="w cL3" d="M280 133 L352 133 L352 133 L480 133"/>
+<circle class="cL3" cx="480" cy="133" r="3"/>
+<path class="w cL1" d="M730 100 L790 100 L790 97 L930 97"/>
+<circle class="cL1" cx="930" cy="97" r="3"/>
+<text class="s e cL1" x="924" y="92">H1-H3</text>
+<path class="w cL2" d="M730 117 L796 117 L796 110 L930 110"/>
+<circle class="cL2" cx="930" cy="110" r="3"/>
+<path class="w cL3" d="M730 133 L802 133 L802 123 L930 123"/>
+<circle class="cL3" cx="930" cy="123" r="3"/>
+<path class="w cL1" d="M1180 97 L1240 97 L1240 97 L1380 97"/>
+<circle class="cL1" cx="1380" cy="97" r="3"/>
+<text class="s e cL1" x="1374" y="92">X1-X3</text>
+<path class="w cL2" d="M1180 110 L1246 110 L1246 110 L1380 110"/>
+<circle class="cL2" cx="1380" cy="110" r="3"/>
+<path class="w cL3" d="M1180 123 L1252 123 L1252 123 L1380 123"/>
+<circle class="cL3" cx="1380" cy="123" r="3"/>
+<path class="w cN" d="M1180 136 L1258 136 L1258 136 L1380 136"/>
+<circle class="cN" cx="1380" cy="136" r="3"/>
+<text class="s e cN" x="1374" y="131">X0</text>
+<path class="w cG" d="M280 213 L290 213 L290 262 L918 262 L918 136 L930 136"/>
+<circle class="cG" cx="930" cy="136" r="3"/>
+<text class="s e cG" x="924" y="131">case + X0</text>
+<rect class="n" x="30" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="114">Primary supply</text>
+<text class="t" x="155" y="130">(e.g. 480 V, 3-phase)</text>
+<rect class="n" x="30" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="218">System ground</text>
+<rect class="n" x="480" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="114">Primary protection</text>
+<text class="t" x="605" y="130">(fuses / breaker)</text>
+<rect class="n" x="930" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="114">Transformer</text>
+<text class="t" x="1055" y="130">H1 H2 H3  to  X1 X2 X3, X0</text>
+<rect class="n" x="1380" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="114">Secondary protection /</text>
+<text class="t" x="1505" y="130">panel (e.g. 208Y/120 V)</text>
+<text x="30" y="306" fill="#e7ecef" font-size="14" font-weight="700">Line colors in this drawing only. Real wire colors are different.</text>
+<path class="w cL1" style="stroke-width:4" d="M30 330L74 330"/>
+<text class="k" x="84" y="334">L1 line (red)</text>
+<path class="w cL2" style="stroke-width:4" d="M430 330L474 330"/>
+<text class="k" x="484" y="334">L2 line (yellow)</text>
+<path class="w cL3" style="stroke-width:4" d="M830 330L874 330"/>
+<text class="k" x="884" y="334">L3 line (blue)</text>
+<path class="w cN" style="stroke-width:4" d="M30 354L74 354"/>
+<text class="k" x="84" y="358">Neutral / common (gray)</text>
+<path class="w cG" style="stroke-width:4" d="M430 354L474 354"/>
+<text class="k" x="484" y="358">Ground (green)</text>
+</svg>

@@ -15,7 +15,7 @@
       };
       add('Overview', s.name + ' overview', [c.overview.lead].concat(c.overview.paragraphs).join(' '), s.id + '-overview', 0);
       c.equipment.forEach(function (e) {
-        add('Equipment', e.name + ' (' + e.tag + ')', e.what + ' ' + e.where + ' ' + e.check.join('. '), 'eq-' + s.id + '-' + e.id, 1);
+        add('Equipment', e.name + ' (' + e.tag + ')', e.what + ' ' + e.where + ' ' + e.check.join('. ') + (((window.TG_WIRING || {}).byEquipment || {})[s.id + '/' + e.id] ? ' wiring diagram' : ''), 'eq-' + s.id + '-' + e.id, 1);
       });
       c.guides.forEach(function (g) {
         add('Fix it', g.title, g.symptom + ' ' + g.steps.join(' ') + ' ' + g.stopIf.join('. '), 'g-' + s.id + '-' + g.id, 8);

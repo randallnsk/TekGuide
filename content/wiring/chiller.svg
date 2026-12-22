@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" width="1660" height="620" font-family="Arial,sans-serif">
+<style>.cL1{stroke:#ff6b6b;fill:#ff6b6b}.cL2{stroke:#ffd43b;fill:#ffd43b}.cL3{stroke:#4dabf7;fill:#4dabf7}.cG{stroke:#40c057;fill:#40c057}.cV24{stroke:#ff922b;fill:#ff922b}.cC24{stroke:#b197fc;fill:#b197fc}.cSIG{stroke:#22d3ee;fill:#22d3ee}.cCOM{stroke:#f783ac;fill:#f783ac}.cSAFE{stroke:#ffffff;fill:#ffffff}.w{fill:none;stroke-width:3;stroke-linejoin:round}.cSAFE.w{stroke-dasharray:7 5}.n{fill:#171d21;stroke:#3b4954}.t{fill:#e7ecef;font-size:13px;text-anchor:middle}.s{font-size:11px;stroke:none}.e{text-anchor:end}.k{fill:#c5ced4;font-size:13px;stroke:none}</style>
+<rect width="100%" height="100%" fill="#0f1316"/>
+<text x="30" y="34" fill="#e7ecef" font-size="22" font-weight="700">Chiller: what connects to what</text>
+<text x="30" y="56" fill="#8d9ba5" font-size="13">General example, not a terminal-by-terminal diagram. Not every ground or fuse is shown. Go by the unit's own diagram, and lock out first.</text>
+<path class="w cL1" d="M280 100 L340 100 L340 100 L480 100"/>
+<circle class="cL1" cx="480" cy="100" r="3"/>
+<text class="s e cL1" x="474" y="95">L1-L3</text>
+<path class="w cL2" d="M280 117 L346 117 L346 117 L480 117"/>
+<circle class="cL2" cx="480" cy="117" r="3"/>
+<path class="w cL3" d="M280 133 L352 133 L352 133 L480 133"/>
+<circle class="cL3" cx="480" cy="133" r="3"/>
+<path class="w cL1" d="M730 91 L752 91 L752 193 L730 193"/>
+<circle class="cL1" cx="730" cy="193" r="3"/>
+<path class="w cL2" d="M730 98 L762 98 L762 206 L730 206"/>
+<circle class="cL2" cx="730" cy="206" r="3"/>
+<path class="w cL1" d="M730 106 L748 106 L748 196 L930 196"/>
+<circle class="cL1" cx="930" cy="196" r="3"/>
+<path class="w cL2" d="M730 113 L754 113 L754 213 L930 213"/>
+<circle class="cL2" cx="930" cy="213" r="3"/>
+<path class="w cL3" d="M730 120 L760 120 L760 229 L930 229"/>
+<circle class="cL3" cx="930" cy="229" r="3"/>
+<path class="w cL1" d="M730 128 L764 128 L764 292 L930 292"/>
+<circle class="cL1" cx="930" cy="292" r="3"/>
+<path class="w cL2" d="M730 135 L770 135 L770 309 L930 309"/>
+<circle class="cL2" cx="930" cy="309" r="3"/>
+<path class="w cL3" d="M730 142 L776 142 L776 325 L930 325"/>
+<circle class="cL3" cx="930" cy="325" r="3"/>
+<path class="w cV24" d="M730 219 L783 219 L783 97 L930 97"/>
+<circle class="cV24" cx="930" cy="97" r="3"/>
+<text class="s e cV24" x="924" y="92">24 V</text>
+<path class="w cC24" d="M730 232 L789 232 L789 110 L930 110"/>
+<circle class="cC24" cx="930" cy="110" r="3"/>
+<path class="w cSAFE" d="M730 309 L805 309 L805 123 L930 123"/>
+<circle class="cSAFE" cx="930" cy="123" r="3"/>
+<text class="s e cSAFE" x="924" y="118">flow</text>
+<path class="w cSIG" d="M730 405 L824 405 L824 136 L930 136"/>
+<circle class="cSIG" cx="930" cy="136" r="3"/>
+<text class="s e cSIG" x="924" y="131">inputs</text>
+<path class="w cSIG" d="M1180 97 L1202 97 L1202 193 L1180 193"/>
+<circle class="cSIG" cx="1180" cy="193" r="3"/>
+<text class="s cSIG" x="1207" y="145">start</text>
+<path class="w cSIG" d="M1180 110 L1212 110 L1212 289 L1180 289"/>
+<circle class="cSIG" cx="1180" cy="289" r="3"/>
+<text class="s cSIG" x="1217" y="199">fan stage</text>
+<path class="w cSIG" d="M1180 123 L1222 123 L1222 385 L1180 385"/>
+<circle class="cSIG" cx="1180" cy="385" r="3"/>
+<text class="s cSIG" x="1227" y="254">pump run</text>
+<path class="w cCOM" d="M1180 136 L1198 136 L1198 405 L1380 405"/>
+<circle class="cCOM" cx="1380" cy="405" r="3"/>
+<text class="s e cCOM" x="1374" y="400">network</text>
+<path class="w cL1" d="M1180 206 L1219 206 L1219 97 L1380 97"/>
+<circle class="cL1" cx="1380" cy="97" r="3"/>
+<path class="w cL2" d="M1180 219 L1225 219 L1225 110 L1380 110"/>
+<circle class="cL2" cx="1380" cy="110" r="3"/>
+<path class="w cL3" d="M1180 232 L1231 232 L1231 123 L1380 123"/>
+<circle class="cL3" cx="1380" cy="123" r="3"/>
+<path class="w cL1" d="M1180 302 L1240 302 L1240 196 L1380 196"/>
+<circle class="cL1" cx="1380" cy="196" r="3"/>
+<path class="w cL2" d="M1180 315 L1246 315 L1246 213 L1380 213"/>
+<circle class="cL2" cx="1380" cy="213" r="3"/>
+<path class="w cL3" d="M1180 328 L1252 328 L1252 229 L1380 229"/>
+<circle class="cL3" cx="1380" cy="229" r="3"/>
+<path class="w cL1" d="M1180 398 L1262 398 L1262 292 L1380 292"/>
+<circle class="cL1" cx="1380" cy="292" r="3"/>
+<path class="w cL2" d="M1180 411 L1268 411 L1268 309 L1380 309"/>
+<circle class="cL2" cx="1380" cy="309" r="3"/>
+<path class="w cL3" d="M1180 424 L1274 424 L1274 325 L1380 325"/>
+<circle class="cL3" cx="1380" cy="325" r="3"/>
+<path class="w cG" d="M280 405 L290 405 L290 454 L1368 454 L1368 136 L1380 136"/>
+<circle class="cG" cx="1380" cy="136" r="3"/>
+<text class="s e cG" x="1374" y="131">ground</text>
+<rect class="n" x="30" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="114">3-phase power</text>
+<text class="t" x="155" y="130">(single or multi-point)</text>
+<rect class="n" x="30" y="372" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="410">Ground bar</text>
+<rect class="n" x="480" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="122">Main disconnect / fuses</text>
+<rect class="n" x="480" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="218">Control power transformer</text>
+<rect class="n" x="480" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="306">Flow switch +</text>
+<text class="t" x="605" y="322">pump interlock</text>
+<rect class="n" x="480" y="372" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="402">Temp / pressure sensors</text>
+<text class="t" x="605" y="418">(low voltage)</text>
+<rect class="n" x="930" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="114">Chiller microprocessor</text>
+<text class="t" x="1055" y="130">controller</text>
+<rect class="n" x="930" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="210">Compressor starters</text>
+<text class="t" x="1055" y="226">(contactors)</text>
+<rect class="n" x="930" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="314">Condenser fan contactors</text>
+<rect class="n" x="930" y="372" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="402">Chilled-water pump starter</text>
+<text class="t" x="1055" y="418">(field)</text>
+<rect class="n" x="1380" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="122">Compressor motor(s)</text>
+<rect class="n" x="1380" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="218">Condenser fan motors</text>
+<rect class="n" x="1380" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="314">Chilled-water pump</text>
+<rect class="n" x="1380" y="372" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="402">Building automation (BAS)</text>
+<text class="t" x="1505" y="418">BACnet / Modbus</text>
+<text x="30" y="498" fill="#e7ecef" font-size="14" font-weight="700">Line colors in this drawing only. Real wire colors are different.</text>
+<path class="w cL1" style="stroke-width:4" d="M30 522L74 522"/>
+<text class="k" x="84" y="526">L1 line (red)</text>
+<path class="w cL2" style="stroke-width:4" d="M430 522L474 522"/>
+<text class="k" x="484" y="526">L2 line (yellow)</text>
+<path class="w cL3" style="stroke-width:4" d="M830 522L874 522"/>
+<text class="k" x="884" y="526">L3 line (blue)</text>
+<path class="w cG" style="stroke-width:4" d="M30 546L74 546"/>
+<text class="k" x="84" y="550">Ground (green)</text>
+<path class="w cV24" style="stroke-width:4" d="M430 546L474 546"/>
+<text class="k" x="484" y="550">24 V hot (orange)</text>
+<path class="w cC24" style="stroke-width:4" d="M830 546L874 546"/>
+<text class="k" x="884" y="550">24 V common (violet)</text>
+<path class="w cSIG" style="stroke-width:4" d="M30 570L74 570"/>
+<text class="k" x="84" y="574">Control signal (cyan)</text>
+<path class="w cCOM" style="stroke-width:4" d="M430 570L474 570"/>
+<text class="k" x="484" y="574">Network / comms (pink)</text>
+<path class="w cSAFE" style="stroke-width:4" d="M830 570L874 570"/>
+<text class="k" x="884" y="574">Safety interlock (white, dashed)</text>
+</svg>

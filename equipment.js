@@ -52,6 +52,30 @@
       '</ol><p class="eq-note">This drawing shows a typical layout. Real units differ by brand and size.</p></section>';
   }
 
+  // What connects to what, plus the maker's own wiring diagrams.
+  function wiringView(key) {
+    var W = window.TG_WIRING || {}, d = (W.byEquipment || {})[key];
+    if (!d) return '';
+    var h = '<p class="wire-warn"><strong>Lock out before you open anything.</strong> These drawings show what connects to what. They are not the diagram for your unit, and the line colors are not real wire colors.</p>';
+    h += d.diagrams.map(function (g) {
+      var svg = (W.svg || {})[g.file];
+      if (!svg) return '';
+      return '<figure class="wire"><figcaption>' + TG.esc(g.title) + '</figcaption>' +
+        '<div class="wire-scroll" tabindex="0" role="group" aria-label="' + TG.esc(g.title) + ' drawing. Scroll to move around it when zoomed in."><img src="data:image/svg+xml,' + encodeURIComponent(svg) + '" width="' + g.w + '" height="' + g.h +
+        '" alt="Drawing of what connects to what: ' + TG.esc(g.title) + '"></div>' +
+        '<button type="button" class="btn ghost sm wire-zoom" aria-pressed="false">Zoom in to read it</button></figure>';
+    }).join('');
+    if (d.links && d.links.length) {
+      h += '<h3>Maker wiring diagrams</h3><ul class="links">' + d.links.map(function (l) {
+        return '<li><a href="' + TG.esc(l.url) + '" target="_blank" rel="noopener"><strong>' + TG.esc(l.title) + '</strong>' +
+          '<span>' + TG.esc(l.note) + (l.state === 'partial' ? ' (may not show all the wiring)' : '') + '</span>' +
+          '<span class="host">' + TG.esc(host(l.url)) + ' ↗</span></a></li>';
+      }).join('') + '</ul><p class="eq-note">These are for one model each. Use them only if the model matches your nameplate. Links checked ' + TG.esc(W.checked) + '.</p>';
+    }
+    if (d.note) h += '<p class="eq-note">' + TG.esc(d.note) + '</p>';
+    return h;
+  }
+
   function render(key) {
     var f = find(key);
     if (!f) return '';
@@ -80,6 +104,8 @@
     if (photos.length) views.push({ id: 'photo', label: 'Your building', html: photos.map(fig).join('') });
     if (examples.length) views.push({ id: 'example', label: 'Example photo', html: examples.map(fig).join('') });
     views.push({ id: 'drawing', label: 'Labeled drawing', html: drawing(key, eq.name) });
+    var wiring = wiringView(key);
+    if (wiring) views.push({ id: 'wiring', label: 'Wiring', html: wiring });
     h += '<section class="eq-sec">';
     if (views.length > 1) {
       h += '<div class="eq-tabs" role="tablist">' + views.map(function (v, i) {
@@ -165,6 +191,14 @@
 
   panel.addEventListener('click', function (e) {
     if (e.target.closest('.eq-close')) { close(); return; }
+    var zoom = e.target.closest('.wire-zoom');
+    if (zoom) {
+      var on = zoom.getAttribute('aria-pressed') !== 'true';
+      zoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+      zoom.textContent = on ? 'Show the whole drawing' : 'Zoom in to read it';
+      zoom.parentNode.querySelector('.wire-scroll').classList.toggle('zoomed', on);
+      return;
+    }
     var tab = e.target.closest('[data-view]');
     if (tab) {
       panel.querySelectorAll('[data-view]').forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });

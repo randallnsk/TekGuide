@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 500" width="1210" height="500" font-family="Arial,sans-serif">
+<style>.cL1{stroke:#ff6b6b;fill:#ff6b6b}.cN{stroke:#adb5bd;fill:#adb5bd}.cSIG{stroke:#22d3ee;fill:#22d3ee}.cCOM{stroke:#f783ac;fill:#f783ac}.cDC{stroke:#a9e34b;fill:#a9e34b}.w{fill:none;stroke-width:3;stroke-linejoin:round}.cSAFE.w{stroke-dasharray:7 5}.n{fill:#171d21;stroke:#3b4954}.t{fill:#e7ecef;font-size:13px;text-anchor:middle}.s{font-size:11px;stroke:none}.e{text-anchor:end}.k{fill:#c5ced4;font-size:13px;stroke:none}</style>
+<rect width="100%" height="100%" fill="#0f1316"/>
+<text x="30" y="34" fill="#e7ecef" font-size="22" font-weight="700">Lighting Control Panel: what connects to what</text>
+<text x="30" y="56" fill="#8d9ba5" font-size="13">General example, not a terminal-by-terminal diagram. Not every ground or fuse is shown. Go by the unit's own diagram, and lock out first.</text>
+<path class="w cL1" d="M280 106 L298 106 L298 106 L480 106"/>
+<circle class="cL1" cx="480" cy="106" r="3"/>
+<text class="s e cL1" x="474" y="101">line</text>
+<path class="w cN" d="M280 128 L304 128 L304 128 L480 128"/>
+<circle class="cN" cx="480" cy="128" r="3"/>
+<path class="w cDC" d="M730 117 L752 117 L752 196 L730 196"/>
+<circle class="cDC" cx="730" cy="196" r="3"/>
+<text class="s cDC" x="757" y="156">24 V DC</text>
+<path class="w cSIG" d="M280 213 L336 213 L336 202 L480 202"/>
+<circle class="cSIG" cx="480" cy="202" r="3"/>
+<text class="s e cSIG" x="474" y="197">switch</text>
+<path class="w cSIG" d="M280 309 L374 309 L374 224 L480 224"/>
+<circle class="cSIG" cx="480" cy="224" r="3"/>
+<text class="s e cSIG" x="474" y="219">photocell</text>
+<path class="w cL1" d="M730 213 L748 213 L748 117 L930 117"/>
+<circle class="cL1" cx="930" cy="117" r="3"/>
+<text class="s e cL1" x="924" y="112">relay out</text>
+<path class="w cCOM" d="M730 229 L824 229 L824 213 L930 213"/>
+<circle class="cCOM" cx="930" cy="213" r="3"/>
+<text class="s e cCOM" x="924" y="208">network</text>
+<rect class="n" x="30" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="122">277/120 V branch circuit</text>
+<rect class="n" x="30" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="210">Wall switches /</text>
+<text class="t" x="155" y="226">occupancy sensors</text>
+<rect class="n" x="30" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="314">Photocell</text>
+<rect class="n" x="480" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="122">24 V DC power pack</text>
+<rect class="n" x="480" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="210">Lighting relay panel</text>
+<text class="t" x="605" y="226">(low-voltage relays)</text>
+<rect class="n" x="930" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="114">Lighting circuit</text>
+<text class="t" x="1055" y="130">(line voltage)</text>
+<rect class="n" x="930" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="218">BAS / schedule input</text>
+<text x="30" y="402" fill="#e7ecef" font-size="14" font-weight="700">Line colors in this drawing only. Real wire colors are different.</text>
+<path class="w cL1" style="stroke-width:4" d="M30 426L74 426"/>
+<text class="k" x="84" y="430">L1 line (red)</text>
+<path class="w cN" style="stroke-width:4" d="M430 426L474 426"/>
+<text class="k" x="484" y="430">Neutral / common (gray)</text>
+<path class="w cSIG" style="stroke-width:4" d="M830 426L874 426"/>
+<text class="k" x="884" y="430">Control signal (cyan)</text>
+<path class="w cCOM" style="stroke-width:4" d="M30 450L74 450"/>
+<text class="k" x="84" y="454">Network / comms (pink)</text>
+<path class="w cDC" style="stroke-width:4" d="M430 450L474 450"/>
+<text class="k" x="484" y="454">DC power (lime)</text>
+</svg>

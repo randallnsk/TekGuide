@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" width="1660" height="620" font-family="Arial,sans-serif">
+<style>.cL1{stroke:#ff6b6b;fill:#ff6b6b}.cL2{stroke:#ffd43b;fill:#ffd43b}.cL3{stroke:#4dabf7;fill:#4dabf7}.cN{stroke:#adb5bd;fill:#adb5bd}.cG{stroke:#40c057;fill:#40c057}.cSIG{stroke:#22d3ee;fill:#22d3ee}.cSAFE{stroke:#ffffff;fill:#ffffff}.w{fill:none;stroke-width:3;stroke-linejoin:round}.cSAFE.w{stroke-dasharray:7 5}.n{fill:#171d21;stroke:#3b4954}.t{fill:#e7ecef;font-size:13px;text-anchor:middle}.s{font-size:11px;stroke:none}.e{text-anchor:end}.k{fill:#c5ced4;font-size:13px;stroke:none}</style>
+<rect width="100%" height="100%" fill="#0f1316"/>
+<text x="30" y="34" fill="#e7ecef" font-size="22" font-weight="700">Commercial Electric Water Heater: what connects to what</text>
+<text x="30" y="56" fill="#8d9ba5" font-size="13">General example, not a terminal-by-terminal diagram. Not every ground or fuse is shown. Go by the unit's own diagram, and lock out first.</text>
+<path class="w cL1" d="M280 100 L340 100 L340 100 L480 100"/>
+<circle class="cL1" cx="480" cy="100" r="3"/>
+<text class="s e cL1" x="474" y="95">L1-L3</text>
+<path class="w cL2" d="M280 117 L346 117 L346 117 L480 117"/>
+<circle class="cL2" cx="480" cy="117" r="3"/>
+<path class="w cL3" d="M280 133 L352 133 L352 133 L480 133"/>
+<circle class="cL3" cx="480" cy="133" r="3"/>
+<path class="w cL1" d="M730 95 L748 95 L748 100 L930 100"/>
+<circle class="cL1" cx="930" cy="100" r="3"/>
+<path class="w cL2" d="M730 106 L754 106 L754 117 L930 117"/>
+<circle class="cL2" cx="930" cy="117" r="3"/>
+<path class="w cL3" d="M730 117 L760 117 L760 133 L930 133"/>
+<circle class="cL3" cx="930" cy="133" r="3"/>
+<path class="w cL1" d="M730 128 L752 128 L752 193 L730 193"/>
+<circle class="cL1" cx="730" cy="193" r="3"/>
+<path class="w cL2" d="M730 139 L762 139 L762 206 L730 206"/>
+<circle class="cL2" cx="730" cy="206" r="3"/>
+<path class="w cL1" d="M730 219 L783 219 L783 196 L930 196"/>
+<circle class="cL1" cx="930" cy="196" r="3"/>
+<text class="s e cL1" x="924" y="191">120 V</text>
+<path class="w cN" d="M730 232 L789 232 L789 213 L930 213"/>
+<circle class="cN" cx="930" cy="213" r="3"/>
+<path class="w cSAFE" d="M730 309 L824 309 L824 229 L930 229"/>
+<circle class="cSAFE" cx="930" cy="229" r="3"/>
+<text class="s e cSAFE" x="924" y="224">limit</text>
+<path class="w cSIG" d="M1180 202 L1202 202 L1202 136 L1180 136"/>
+<circle class="cSIG" cx="1180" cy="136" r="3"/>
+<text class="s cSIG" x="1207" y="169">coil</text>
+<path class="w cSIG" d="M1180 224 L1274 224 L1274 213 L1380 213"/>
+<circle class="cSIG" cx="1380" cy="213" r="3"/>
+<path class="w cL1" d="M1180 97 L1198 97 L1198 97 L1380 97"/>
+<circle class="cL1" cx="1380" cy="97" r="3"/>
+<path class="w cL2" d="M1180 110 L1204 110 L1204 110 L1380 110"/>
+<circle class="cL2" cx="1380" cy="110" r="3"/>
+<path class="w cL3" d="M1180 123 L1210 123 L1210 123 L1380 123"/>
+<circle class="cL3" cx="1380" cy="123" r="3"/>
+<path class="w cG" d="M280 405 L290 405 L290 454 L1368 454 L1368 136 L1380 136"/>
+<circle class="cG" cx="1380" cy="136" r="3"/>
+<text class="s e cG" x="1374" y="131">ground</text>
+<rect class="n" x="30" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="114">3-phase supply</text>
+<text class="t" x="155" y="130">branch breaker</text>
+<rect class="n" x="30" y="372" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="410">Ground</text>
+<rect class="n" x="480" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="122">Fused disconnect</text>
+<rect class="n" x="480" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="210">Control transformer</text>
+<text class="t" x="605" y="226">(120 V)</text>
+<rect class="n" x="480" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="306">High-limit (manual reset)</text>
+<text class="t" x="605" y="322">in series</text>
+<rect class="n" x="930" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="122">Element contactors</text>
+<rect class="n" x="930" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="210">Temperature controller /</text>
+<text class="t" x="1055" y="226">thermostats</text>
+<rect class="n" x="1380" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="114">Heating elements</text>
+<text class="t" x="1505" y="130">(staged, 3-phase)</text>
+<rect class="n" x="1380" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="210">Recirculation pump</text>
+<text class="t" x="1505" y="226">relay</text>
+<text x="30" y="498" fill="#e7ecef" font-size="14" font-weight="700">Line colors in this drawing only. Real wire colors are different.</text>
+<path class="w cL1" style="stroke-width:4" d="M30 522L74 522"/>
+<text class="k" x="84" y="526">L1 line (red)</text>
+<path class="w cL2" style="stroke-width:4" d="M430 522L474 522"/>
+<text class="k" x="484" y="526">L2 line (yellow)</text>
+<path class="w cL3" style="stroke-width:4" d="M830 522L874 522"/>
+<text class="k" x="884" y="526">L3 line (blue)</text>
+<path class="w cN" style="stroke-width:4" d="M30 546L74 546"/>
+<text class="k" x="84" y="550">Neutral / common (gray)</text>
+<path class="w cG" style="stroke-width:4" d="M430 546L474 546"/>
+<text class="k" x="484" y="550">Ground (green)</text>
+<path class="w cSIG" style="stroke-width:4" d="M830 546L874 546"/>
+<text class="k" x="884" y="550">Control signal (cyan)</text>
+<path class="w cSAFE" style="stroke-width:4" d="M30 570L74 570"/>
+<text class="k" x="84" y="574">Safety interlock (white, dashed)</text>
+</svg>

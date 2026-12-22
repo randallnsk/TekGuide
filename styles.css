@@ -644,3 +644,15 @@ html.gated .topbar .search, html.gated .bottomnav { display: none !important; }
   .band-home .pick { grid-column: 2; grid-row: 1 / span 2; }
   .cutaway { width: 100%; margin-left: 0; }
 }
+
+/* ---------- Wiring tab ---------- */
+.eq-view[data-pane="wiring"]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.eq-view[data-pane="wiring"] h3, .eq-view[data-pane="wiring"] .eq-note { margin: 0; }
+.wire-warn { padding: 12px 14px; border-radius: 8px; background: var(--danger-bg); font-size: 15px; }
+.wire { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.wire figcaption { font-weight: 700; }
+.wire .btn { justify-self: start; min-height: 44px; }
+.wire-scroll { overflow: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; background: #0f1316; }
+.wire-scroll img { display: block; width: 100%; height: auto; }
+.wire-scroll.zoomed { max-height: 65vh; }
+.wire-scroll.zoomed img { width: auto; max-width: none; }

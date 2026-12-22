@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 692" width="1660" height="692" font-family="Arial,sans-serif">
+<style>.cL1{stroke:#ff6b6b;fill:#ff6b6b}.cN{stroke:#adb5bd;fill:#adb5bd}.cG{stroke:#40c057;fill:#40c057}.cSIG{stroke:#22d3ee;fill:#22d3ee}.cCOM{stroke:#f783ac;fill:#f783ac}.cDC{stroke:#a9e34b;fill:#a9e34b}.w{fill:none;stroke-width:3;stroke-linejoin:round}.cSAFE.w{stroke-dasharray:7 5}.n{fill:#171d21;stroke:#3b4954}.t{fill:#e7ecef;font-size:13px;text-anchor:middle}.s{font-size:11px;stroke:none}.e{text-anchor:end}.k{fill:#c5ced4;font-size:13px;stroke:none}</style>
+<rect width="100%" height="100%" fill="#0f1316"/>
+<text x="30" y="34" fill="#e7ecef" font-size="22" font-weight="700">Fire Alarm Control Panel: what connects to what</text>
+<text x="30" y="56" fill="#8d9ba5" font-size="13">General example, not a terminal-by-terminal diagram. Not every ground or fuse is shown. Go by the unit's own diagram, and lock out first.</text>
+<path class="w cL1" d="M280 106 L298 106 L298 100 L480 100"/>
+<circle class="cL1" cx="480" cy="100" r="3"/>
+<text class="s e cL1" x="474" y="95">120 V</text>
+<path class="w cN" d="M280 128 L304 128 L304 117 L480 117"/>
+<circle class="cN" cx="480" cy="117" r="3"/>
+<path class="w cDC" d="M280 213 L374 213 L374 133 L480 133"/>
+<circle class="cDC" cx="480" cy="133" r="3"/>
+<text class="s e cDC" x="474" y="128">24 V DC</text>
+<path class="w cDC" d="M730 117 L790 117 L790 106 L930 106"/>
+<circle class="cDC" cx="930" cy="106" r="3"/>
+<text class="s e cDC" x="924" y="101">24 V DC</text>
+<path class="w cCOM" d="M1180 97 L1198 97 L1198 117 L1380 117"/>
+<circle class="cCOM" cx="1380" cy="117" r="3"/>
+<text class="s e cCOM" x="1374" y="112">SLC</text>
+<path class="w cDC" d="M1180 110 L1223 110 L1223 213 L1380 213"/>
+<circle class="cDC" cx="1380" cy="213" r="3"/>
+<text class="s e cDC" x="1374" y="208">NAC</text>
+<path class="w cSIG" d="M1180 123 L1248 123 L1248 309 L1380 309"/>
+<circle class="cSIG" cx="1380" cy="309" r="3"/>
+<text class="s e cSIG" x="1374" y="304">relay</text>
+<path class="w cCOM" d="M1180 136 L1274 136 L1274 405 L1380 405"/>
+<circle class="cCOM" cx="1380" cy="405" r="3"/>
+<text class="s e cCOM" x="1374" y="400">network</text>
+<path class="w cG" d="M280 501 L290 501 L290 550 L918 550 L918 128 L930 128"/>
+<circle class="cG" cx="930" cy="128" r="3"/>
+<text class="s e cG" x="924" y="123">ground</text>
+<rect class="n" x="30" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="114">120 VAC dedicated circuit</text>
+<text class="t" x="155" y="130">(breaker locked)</text>
+<rect class="n" x="30" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="210">Standby batteries</text>
+<text class="t" x="155" y="226">24 V DC</text>
+<rect class="n" x="30" y="468" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="506">Ground</text>
+<rect class="n" x="480" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="114">Panel power supply /</text>
+<text class="t" x="605" y="130">charger</text>
+<rect class="n" x="930" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="114">Fire alarm control panel</text>
+<text class="t" x="1055" y="130">(main board)</text>
+<rect class="n" x="1380" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="114">SLC loop: addressable</text>
+<text class="t" x="1505" y="130">detectors and modules</text>
+<rect class="n" x="1380" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="210">NAC circuits:</text>
+<text class="t" x="1505" y="226">horns and strobes</text>
+<rect class="n" x="1380" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="306">Relays: alarm, trouble,</text>
+<text class="t" x="1505" y="322">supervisory</text>
+<rect class="n" x="1380" y="372" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="402">Dialer / network to</text>
+<text class="t" x="1505" y="418">monitoring</text>
+<text x="30" y="594" fill="#e7ecef" font-size="14" font-weight="700">Line colors in this drawing only. Real wire colors are different.</text>
+<path class="w cL1" style="stroke-width:4" d="M30 618L74 618"/>
+<text class="k" x="84" y="622">L1 line (red)</text>
+<path class="w cN" style="stroke-width:4" d="M430 618L474 618"/>
+<text class="k" x="484" y="622">Neutral / common (gray)</text>
+<path class="w cG" style="stroke-width:4" d="M830 618L874 618"/>
+<text class="k" x="884" y="622">Ground (green)</text>
+<path class="w cSIG" style="stroke-width:4" d="M30 642L74 642"/>
+<text class="k" x="84" y="646">Control signal (cyan)</text>
+<path class="w cCOM" style="stroke-width:4" d="M430 642L474 642"/>
+<text class="k" x="484" y="646">Network / comms (pink)</text>
+<path class="w cDC" style="stroke-width:4" d="M830 642L874 642"/>
+<text class="k" x="884" y="646">DC power (lime)</text>
+</svg>

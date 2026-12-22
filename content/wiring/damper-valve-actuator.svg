@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 380" width="1210" height="380" font-family="Arial,sans-serif">
+<style>.cV24{stroke:#ff922b;fill:#ff922b}.cC24{stroke:#b197fc;fill:#b197fc}.cSIG{stroke:#22d3ee;fill:#22d3ee}.w{fill:none;stroke-width:3;stroke-linejoin:round}.cSAFE.w{stroke-dasharray:7 5}.n{fill:#171d21;stroke:#3b4954}.t{fill:#e7ecef;font-size:13px;text-anchor:middle}.s{font-size:11px;stroke:none}.e{text-anchor:end}.k{fill:#c5ced4;font-size:13px;stroke:none}</style>
+<rect width="100%" height="100%" fill="#0f1316"/>
+<text x="30" y="34" fill="#e7ecef" font-size="22" font-weight="700">Damper / Valve Actuator: what connects to what</text>
+<text x="30" y="56" fill="#8d9ba5" font-size="13">General example, not a terminal-by-terminal diagram. Not every ground or fuse is shown. Go by the unit's own diagram, and lock out first.</text>
+<path class="w cV24" d="M280 106 L298 106 L298 97 L480 97"/>
+<circle class="cV24" cx="480" cy="97" r="3"/>
+<text class="s e cV24" x="474" y="92">24 V</text>
+<path class="w cC24" d="M280 128 L304 128 L304 110 L480 110"/>
+<circle class="cC24" cx="480" cy="110" r="3"/>
+<path class="w cSIG" d="M280 202 L368 202 L368 123 L480 123"/>
+<circle class="cSIG" cx="480" cy="123" r="3"/>
+<text class="s e cSIG" x="474" y="118">cmd</text>
+<path class="w cSIG" d="M280 224 L374 224 L374 136 L480 136"/>
+<circle class="cSIG" cx="480" cy="136" r="3"/>
+<path class="w cSIG" d="M730 106 L748 106 L748 117 L930 117"/>
+<circle class="cSIG" cx="930" cy="117" r="3"/>
+<text class="s e cSIG" x="924" y="112">feedback</text>
+<path class="w cSIG" d="M730 128 L824 128 L824 213 L930 213"/>
+<circle class="cSIG" cx="930" cy="213" r="3"/>
+<text class="s e cSIG" x="924" y="208">switch</text>
+<rect class="n" x="30" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="122">24 VAC transformer</text>
+<rect class="n" x="30" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="210">Controller output</text>
+<text class="t" x="155" y="226">floating, 0-10 V or on/off</text>
+<rect class="n" x="480" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="114">Actuator</text>
+<text class="t" x="605" y="130">(damper or valve)</text>
+<rect class="n" x="930" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="114">Position feedback</text>
+<text class="t" x="1055" y="130">2-10 V to controller</text>
+<rect class="n" x="930" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="210">End switch (optional)</text>
+<text class="t" x="1055" y="226">to controller input</text>
+<text x="30" y="306" fill="#e7ecef" font-size="14" font-weight="700">Line colors in this drawing only. Real wire colors are different.</text>
+<path class="w cV24" style="stroke-width:4" d="M30 330L74 330"/>
+<text class="k" x="84" y="334">24 V hot (orange)</text>
+<path class="w cC24" style="stroke-width:4" d="M430 330L474 330"/>
+<text class="k" x="484" y="334">24 V common (violet)</text>
+<path class="w cSIG" style="stroke-width:4" d="M830 330L874 330"/>
+<text class="k" x="884" y="334">Control signal (cyan)</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 596" width="1660" height="596" font-family="Arial,sans-serif">
+<style>.cL1{stroke:#ff6b6b;fill:#ff6b6b}.cL2{stroke:#ffd43b;fill:#ffd43b}.cL3{stroke:#4dabf7;fill:#4dabf7}.cN{stroke:#adb5bd;fill:#adb5bd}.cSIG{stroke:#22d3ee;fill:#22d3ee}.cDC{stroke:#a9e34b;fill:#a9e34b}.w{fill:none;stroke-width:3;stroke-linejoin:round}.cSAFE.w{stroke-dasharray:7 5}.n{fill:#171d21;stroke:#3b4954}.t{fill:#e7ecef;font-size:13px;text-anchor:middle}.s{font-size:11px;stroke:none}.e{text-anchor:end}.k{fill:#c5ced4;font-size:13px;stroke:none}</style>
+<rect width="100%" height="100%" fill="#0f1316"/>
+<text x="30" y="34" fill="#e7ecef" font-size="22" font-weight="700">Standby Generator + Transfer Switch: what connects to what</text>
+<text x="30" y="56" fill="#8d9ba5" font-size="13">General example, not a terminal-by-terminal diagram. Not every ground or fuse is shown. Go by the unit's own diagram, and lock out first.</text>
+<path class="w cDC" d="M280 117 L298 117 L298 117 L480 117"/>
+<circle class="cDC" cx="480" cy="117" r="3"/>
+<text class="s e cDC" x="474" y="112">12/24 V DC</text>
+<path class="w cSIG" d="M730 298 L752 298 L752 128 L730 128"/>
+<circle class="cSIG" cx="730" cy="128" r="3"/>
+<text class="s cSIG" x="757" y="213">2-wire start</text>
+<path class="w cSIG" d="M730 106 L762 106 L762 191 L730 191"/>
+<circle class="cSIG" cx="730" cy="191" r="3"/>
+<text class="s cSIG" x="767" y="148">excite</text>
+<path class="w cL1" d="M280 409 L362 409 L362 292 L480 292"/>
+<circle class="cL1" cx="480" cy="292" r="3"/>
+<text class="s e cL1" x="474" y="287">sense</text>
+<path class="w cL2" d="M280 419 L368 419 L368 309 L480 309"/>
+<circle class="cL2" cx="480" cy="309" r="3"/>
+<path class="w cL3" d="M280 428 L374 428 L374 325 L480 325"/>
+<circle class="cL3" cx="480" cy="325" r="3"/>
+<path class="w cL1" d="M730 202 L748 202 L748 187 L930 187"/>
+<circle class="cL1" cx="930" cy="187" r="3"/>
+<text class="s e cL1" x="924" y="182">emerg.</text>
+<path class="w cL2" d="M730 213 L754 213 L754 194 L930 194"/>
+<circle class="cL2" cx="930" cy="194" r="3"/>
+<path class="w cL3" d="M730 224 L760 224 L760 202 L930 202"/>
+<circle class="cL3" cx="930" cy="202" r="3"/>
+<path class="w cN" d="M730 235 L766 235 L766 209 L930 209"/>
+<circle class="cN" cx="930" cy="209" r="3"/>
+<path class="w cL1" d="M280 381 L290 381 L290 454 L918 454 L918 224 L930 224"/>
+<circle class="cL1" cx="930" cy="224" r="3"/>
+<text class="s e cL1" x="924" y="219">normal</text>
+<path class="w cL2" d="M280 390 L293 390 L293 462 L915 462 L915 231 L930 231"/>
+<circle class="cL2" cx="930" cy="231" r="3"/>
+<path class="w cL3" d="M280 400 L296 400 L296 470 L912 470 L912 238 L930 238"/>
+<circle class="cL3" cx="930" cy="238" r="3"/>
+<path class="w cSIG" d="M730 320 L824 320 L824 216 L930 216"/>
+<circle class="cSIG" cx="930" cy="216" r="3"/>
+<text class="s e cSIG" x="924" y="211">transfer</text>
+<path class="w cL1" d="M1180 196 L1240 196 L1240 196 L1380 196"/>
+<circle class="cL1" cx="1380" cy="196" r="3"/>
+<text class="s e cL1" x="1374" y="191">load</text>
+<path class="w cL2" d="M1180 213 L1246 213 L1246 213 L1380 213"/>
+<circle class="cL2" cx="1380" cy="213" r="3"/>
+<path class="w cL3" d="M1180 229 L1252 229 L1252 229 L1380 229"/>
+<circle class="cL3" cx="1380" cy="229" r="3"/>
+<rect class="n" x="30" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="114">Starting battery</text>
+<text class="t" x="155" y="130">12 / 24 V DC</text>
+<rect class="n" x="30" y="372" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="402">Utility source</text>
+<text class="t" x="155" y="418">(normal)</text>
+<rect class="n" x="480" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="122">Genset controller</text>
+<rect class="n" x="480" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="210">Alternator + voltage</text>
+<text class="t" x="605" y="226">regulator</text>
+<rect class="n" x="480" y="276" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="306">ATS controller</text>
+<text class="t" x="605" y="322">(sensing, start contact)</text>
+<rect class="n" x="930" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="218">Automatic transfer switch</text>
+<rect class="n" x="1380" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1505" y="218">Building loads</text>
+<text x="30" y="498" fill="#e7ecef" font-size="14" font-weight="700">Line colors in this drawing only. Real wire colors are different.</text>
+<path class="w cL1" style="stroke-width:4" d="M30 522L74 522"/>
+<text class="k" x="84" y="526">L1 line (red)</text>
+<path class="w cL2" style="stroke-width:4" d="M430 522L474 522"/>
+<text class="k" x="484" y="526">L2 line (yellow)</text>
+<path class="w cL3" style="stroke-width:4" d="M830 522L874 522"/>
+<text class="k" x="884" y="526">L3 line (blue)</text>
+<path class="w cN" style="stroke-width:4" d="M30 546L74 546"/>
+<text class="k" x="84" y="550">Neutral / common (gray)</text>
+<path class="w cSIG" style="stroke-width:4" d="M430 546L474 546"/>
+<text class="k" x="484" y="550">Control signal (cyan)</text>
+<path class="w cDC" style="stroke-width:4" d="M830 546L874 546"/>
+<text class="k" x="884" y="550">DC power (lime)</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 404" width="1210" height="404" font-family="Arial,sans-serif">
+<style>.cN{stroke:#adb5bd;fill:#adb5bd}.cG{stroke:#40c057;fill:#40c057}.cV24{stroke:#ff922b;fill:#ff922b}.cSIG{stroke:#22d3ee;fill:#22d3ee}.w{fill:none;stroke-width:3;stroke-linejoin:round}.cSAFE.w{stroke-dasharray:7 5}.n{fill:#171d21;stroke:#3b4954}.t{fill:#e7ecef;font-size:13px;text-anchor:middle}.s{font-size:11px;stroke:none}.e{text-anchor:end}.k{fill:#c5ced4;font-size:13px;stroke:none}</style>
+<rect width="100%" height="100%" fill="#0f1316"/>
+<text x="30" y="34" fill="#e7ecef" font-size="22" font-weight="700">Temperature / Pressure Sensor: what connects to what</text>
+<text x="30" y="56" fill="#8d9ba5" font-size="13">General example, not a terminal-by-terminal diagram. Not every ground or fuse is shown. Go by the unit's own diagram, and lock out first.</text>
+<path class="w cV24" d="M280 213 L302 213 L302 133 L280 133"/>
+<circle class="cV24" cx="280" cy="133" r="3"/>
+<text class="s cV24" x="307" y="173">24 V</text>
+<path class="w cSIG" d="M280 100 L340 100 L340 106 L480 106"/>
+<circle class="cSIG" cx="480" cy="106" r="3"/>
+<text class="s e cSIG" x="474" y="101">sig / com</text>
+<path class="w cN" d="M280 117 L346 117 L346 128 L480 128"/>
+<circle class="cN" cx="480" cy="128" r="3"/>
+<path class="w cSIG" d="M730 100 L748 100 L748 106 L930 106"/>
+<circle class="cSIG" cx="930" cy="106" r="3"/>
+<text class="s e cSIG" x="924" y="101">sig / com</text>
+<path class="w cN" d="M730 117 L754 117 L754 128 L930 128"/>
+<circle class="cN" cx="930" cy="128" r="3"/>
+<path class="w cG" d="M730 133 L824 133 L824 213 L930 213"/>
+<circle class="cG" cx="930" cy="213" r="3"/>
+<text class="s e cG" x="924" y="208">shield</text>
+<rect class="n" x="30" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="114">Sensor: 10K thermistor, RTD,</text>
+<text class="t" x="155" y="130">0-10 V or 4-20 mA</text>
+<rect class="n" x="30" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="155" y="210">24 V loop power</text>
+<text class="t" x="155" y="226">(active sensors only)</text>
+<rect class="n" x="480" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="605" y="114">Terminal block /</text>
+<text class="t" x="605" y="130">junction</text>
+<rect class="n" x="930" y="84" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="114">Controller input</text>
+<text class="t" x="1055" y="130">(universal / analog)</text>
+<rect class="n" x="930" y="180" width="250" height="66" rx="8"/>
+<text class="t" x="1055" y="210">Shield drain to</text>
+<text class="t" x="1055" y="226">controller ground</text>
+<text x="30" y="306" fill="#e7ecef" font-size="14" font-weight="700">Line colors in this drawing only. Real wire colors are different.</text>
+<path class="w cN" style="stroke-width:4" d="M30 330L74 330"/>
+<text class="k" x="84" y="334">Neutral / common (gray)</text>
+<path class="w cG" style="stroke-width:4" d="M430 330L474 330"/>
+<text class="k" x="484" y="334">Ground (green)</text>
+<path class="w cV24" style="stroke-width:4" d="M830 330L874 330"/>
+<text class="k" x="884" y="334">24 V hot (orange)</text>
+<path class="w cSIG" style="stroke-width:4" d="M30 354L74 354"/>
+<text class="k" x="84" y="358">Control signal (cyan)</text>
+</svg>
