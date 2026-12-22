@@ -1,6 +1,6 @@
 /* Saves the app on the phone so it works with no signal.
    When you change any file, bump VERSION so phones pick up the new copy. */
-var VERSION = 'tech-guide-paid-v8';
+var VERSION = 'tech-guide-paid-v9';
 var FILES = [
   './', './index.html', './manifest.json',
   './styles.css', './config.js', './loader.js',

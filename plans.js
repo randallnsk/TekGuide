@@ -59,7 +59,7 @@
           return '<rect class="fl-hit" role="button" tabindex="0" data-plitem="' + i + '" aria-label="' + TG.esc(it[0]) + '" aria-pressed="' + (i === picked) + '" rx="6" x="' + (it[1] - it[3] / 2) + '" y="' + (it[2] - it[4] / 2) + '" width="' + it[3] + '" height="' + it[4] + '"/>';
         }).join('') + '</svg></div>' +
       '<div id="pl-card" aria-live="polite">' + card() + '</div>' +
-      (trade === 'hvac' ? head('Same floor in 3D') + '<div class="pl-view"><svg class="pl-iso" viewBox="60 60 860 528" role="img" aria-label="Cutaway of the same made-up floor: the air handler, main duct, three VAV boxes, flexible ducts and diffusers">' + F.iso + '</svg></div><p class="tab-note pl-gap">This is what the flat lines mean. The main duct runs above the hallway ceiling, VAV boxes branch off it, and soft duct drops to each diffuser. Return grilles and exhaust are left out to keep it clear.</p>' : '') +
+      (S.iso || trade === 'hvac' ? head('Same floor in 3D') + '<div class="pl-view pl-3d" tabindex="0" role="region" aria-label="3D view, scrolls sideways"><svg class="pl-iso" viewBox="60 40 860 548" role="img" aria-label="Cutaway of the same made-up floor: ' + TG.esc(S.see || '') + '">' + (S.iso || F.iso) + '</svg></div><p class="tab-note pl-gap">' + TG.esc((S.say || '') + ' On a phone, swipe the picture sideways to see it all.') + '</p>' : '') +
       head('Find it on this sheet') + '<div class="pl-chips">' + S.items.map(function (it, i) {
         return '<button type="button" data-plfind="' + i + '" aria-pressed="' + (i === picked) + '">' + TG.esc(it[0]) + '</button>';
       }).join('') + '</div><p class="tab-note pl-gap">Not a real building. Offices draw symbols in different ways, so check the legend in your set. The colors here work like a highlighter. Many real prints are black and white.</p>';
@@ -87,6 +87,7 @@
   }
   function redraw() { var b = document.getElementById('plans-floor'); if (b) { b.innerHTML = floor(); center(); } }
   function center(smooth) {
+    var d3 = document.querySelector('.pl-3d'); if (d3 && !smooth) d3.scrollLeft = (d3.scrollWidth - d3.clientWidth) / 2;
     var v = document.querySelector('.pl-view'), it = F.sheets[trade].items[picked]; if (!v || !v.offsetWidth) return;
     var k = v.scrollWidth / 1000;
     v.scrollTo({ left: it[1] * k - v.clientWidth / 2, top: it[2] * k - v.clientHeight / 2, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });

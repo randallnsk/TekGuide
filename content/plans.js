@@ -320,12 +320,14 @@
   }
   function tx(x, y, z, s, c) { return '<text class="' + (c || 'n') + '" x="' + X(x, y) + '" y="' + Y(x, y, z) + '" text-anchor="middle">' + s + '</text>'; }
   function drop(x, y) { return '<path class="dr" d="M' + pt(x, y, 104) + 'L' + pt(x, y, 86) + '"/>' + box(x - 13, y - 13, 82, 26, 26, 4, 'i-sup'); }
-  var iso = face([[60, 70, 0], [940, 70, 0], [940, 570, 0], [60, 570, 0]], 'fl') +
+  var slab = face([[60, 70, 0], [940, 70, 0], [940, 570, 0], [60, 570, 0]], 'fl');
+  var shell =
     face([[60, 70, 0], [940, 70, 0], [940, 70, 80], [60, 70, 80]], 'wl') + face([[60, 70, 0], [60, 570, 0], [60, 570, 80], [60, 70, 80]], 'wl') +
     [[230, 70, 290], [400, 70, 290], [570, 70, 290], [690, 70, 290], [330, 350, 570], [480, 350, 570], [590, 350, 570], [690, 350, 570], [800, 350, 570]].map(function (w) { return face([[w[0], w[1], 0], [w[0], w[2], 0], [w[0], w[2], 30], [w[0], w[1], 30]], 'wi'); }).join('') +
     [[60, 180], [220, 350], [390, 520], [560, 640], [680, 860], [900, 940]].map(function (w) { return face([[w[0], 290, 0], [w[1], 290, 0], [w[1], 290, 30], [w[0], 290, 30]], 'wi'); }).join('') +
     [[60, 90], [170, 340], [380, 500], [540, 610], [650, 710], [750, 820], [860, 940]].map(function (w) { return face([[w[0], 350, 0], [w[1], 350, 0], [w[1], 350, 30], [w[0], 350, 30]], 'wi'); }).join('') +
-    [[165, 262, 'EXAM 101'], [320, 255, 'EXAM 102'], [490, 255, 'EXAM 103'], [625, 255, 'TOILET'], [270, 555, 'WAITING'], [425, 540, 'RECEPTION'], [745, 480, 'STAIR'], [870, 480, 'STORAGE']].map(function (q) { return tx(q[0], q[1], 0, q[2]); }).join('') +
+    [[165, 262, 'EXAM 101'], [320, 255, 'EXAM 102'], [490, 255, 'EXAM 103'], [625, 255, 'TOILET'], [270, 555, 'WAITING'], [425, 540, 'RECEPTION'], [745, 480, 'STAIR'], [870, 480, 'STORAGE']].map(function (q) { return tx(q[0], q[1], 0, q[2]); }).join('');
+  var iso = slab + shell +
     drop(145, 135) + box(139, 147, 100, 12, 43, 10, 'i-flex') + drop(317, 125) + box(311, 137, 100, 12, 43, 10, 'i-flex') + drop(487, 125) + box(481, 137, 100, 12, 43, 10, 'i-flex') +
     box(139, 190, 98, 185, 12, 14, 'i-sup') + box(310, 180, 98, 14, 48, 14, 'i-sup') + box(480, 180, 98, 14, 48, 14, 'i-sup') +
     box(800, 105, 0, 110, 70, 78, 'i-ahu') + box(730, 126, 98, 130, 28, 16, 'i-sup') + box(832, 126, 78, 28, 28, 20, 'i-sup') + box(730, 154, 98, 28, 150, 16, 'i-sup') +
@@ -335,6 +337,63 @@
     [136, 270, 410].map(function (x) { return box(x - 6, 452, 100, 12, 35, 10, 'i-flex') + drop(x, 500); }).join('') +
     [[384, 205, 317, 243], [554, 205, 487, 243], [318, 418, 227, 387]].map(function (q) { return '<path class="i-ct" d="M' + pt(q[0], q[1], 45) + 'L' + pt(q[0], q[1], 105) + 'L' + pt(q[2], q[3], 105) + '"/><circle class="i-t" cx="' + X(q[0], q[1]) + '" cy="' + Y(q[0], q[1], 45) + '" r="8"/><text class="i-tt" x="' + X(q[0], q[1]) + '" y="' + (Y(q[0], q[1], 45) + 4) + '" text-anchor="middle">T</text>'; }).join('') +
     tx(870, 118, 112, 'AHU-1', 'lb') + tx(300, 235, 126, 'VAV-1-1', 'lb') + tx(470, 235, 126, 'VAV-1-2', 'lb') + tx(212, 378, 126, 'VAV-1-3', 'lb') + tx(580, 296, 122, 'MAIN DUCT', 'lb');
+  // Helpers for the other three views. low() sorts things on the floor and walls back to front.
+  function pipe(pts, c) { var d = 'M' + pts.map(function (q) { return pt(q[0], q[1], q[2]); }).join('L'); return '<path class="pe" d="' + d + '"/><path class="pi ' + c + '" d="' + d + '"/>'; }
+  function dot(x, y, z, q, c) { return '<circle class="' + c + '" cx="' + X(x, y) + '" cy="' + Y(x, y, z) + '" r="' + q + '"/>'; }
+  function let3(x, y, z, l, c) { return dot(x, y, z, 9, c) + '<text class="i-tt" x="' + X(x, y) + '" y="' + (Y(x, y, z) + 4) + '" text-anchor="middle">' + l + '</text>'; }
+  function tank(x, y, q, h, c) { var a = X(x, y), b = Y(x, y, 0), u = Y(x, y, h), w = Math.round(q * 0.85), v = Math.round(q * 0.45), e = 'A' + w + ' ' + v + ' 0 0 '; return '<g class="' + c + '"><path class="s1" d="M' + (a - w) + ' ' + u + 'V' + b + e + '0 ' + (a + w) + ' ' + b + 'V' + u + 'Z"/><ellipse class="s3" cx="' + a + '" cy="' + u + '" rx="' + w + '" ry="' + v + '"/></g>'; }
+  function low(list) { return list.map(function (b) { return [b[0] + b[3] / 2 + b[1] + b[4] / 2, b[7] || box.apply(null, b)]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (q) { return q[1]; }).join(''); }
+  function at(x, y, svg) { return [x, y, 0, 0, 0, 0, '', svg]; }
+  var AHU = [800, 105, 0, 110, 70, 78, 'i-ahu'];
+
+  S.plumbing.iso =
+    pipe([[205, 278, -30], [940, 278, -30]], 'p-san big') +
+    [[205, 130], [256, 130], [425, 130], [595, 182], [662, 94]].map(function (q) { return pipe([[q[0], q[1], -30], [q[0], 278, -30]], 'p-san'); }).join('') + pipe([[598, 278, -30], [598, 415, -30]], 'p-san') +
+    pipe([[186, 278, 0], [186, 278, -30], [205, 278, -30]], 'p-san') + pipe([[625, 230, 0], [625, 230, -30], [625, 278, -30]], 'p-san') + pipe([[825, 252, 0], [825, 252, -30], [825, 278, -30]], 'p-san') +
+    slab.replace('"fl"', '"fl see"') + shell +
+    [[186, 278], [625, 230], [825, 252]].map(function (q) { return '<ellipse class="i-fd" cx="' + X(q[0], q[1]) + '" cy="' + Y(q[0], q[1], 0) + '" rx="8" ry="4.5"/>'; }).join('') +
+    [[205, 130], [256, 130], [425, 130], [595, 182], [598, 415]].map(function (q) { return '<path class="pd" d="M' + pt(q[0], q[1], 28) + 'L' + pt(q[0], q[1], 0) + '"/>'; }).join('') +
+    low([[211, 118, 28, 17, 24, 7, 'i-fix'], [232, 118, 28, 17, 24, 7, 'i-fix'], [402, 118, 28, 17, 24, 7, 'i-fix'], [572, 170, 28, 17, 24, 7, 'i-fix'], [636, 74, 0, 24, 30, 16, 'i-fix'], [594, 402, 0, 26, 26, 12, 'i-fix'],
+      at(870, 215, tank(870, 215, 22, 60, 'i-ahu')), [828, 140, 34, 40, 16, 14, 'i-brs'], [903, 143, 34, 16, 14, 16, 'i-vav']]) +
+    '<path class="pv" d="M' + pt(676, 196, 0) + 'L' + pt(676, 196, 122) + '"/>' +
+    pipe([[940, 150, 41], [919, 150, 41]], 'p-cw') + pipe([[903, 150, 41], [868, 150, 41]], 'p-cw') + pipe([[828, 150, 41], [790, 150, 41], [790, 150, 98], [790, 302, 98], [222, 302, 98], [222, 150, 98], [222, 130, 98], [222, 130, 35]], 'p-cw') +
+    pipe([[790, 215, 98], [862, 215, 98], [862, 215, 62]], 'p-cw') + pipe([[222, 156, 98], [246, 156, 98], [246, 130, 98], [246, 130, 35]], 'p-cw') + pipe([[414, 302, 98], [414, 130, 98], [414, 130, 35]], 'p-cw') + pipe([[580, 302, 98], [580, 182, 98], [580, 182, 35]], 'p-cw') + pipe([[580, 210, 98], [648, 210, 98], [648, 84, 98], [648, 84, 16]], 'p-cw') + pipe([[606, 302, 98], [606, 410, 98], [606, 410, 12]], 'p-cw') +
+    pipe([[878, 215, 62], [878, 215, 98], [870, 237, 98], [870, 318, 98], [240, 318, 98], [240, 130, 98], [240, 130, 35]], 'p-hw') + pipe([[240, 168, 98], [214, 168, 98], [214, 130, 98], [214, 130, 35]], 'p-hw') + pipe([[407, 318, 98], [407, 130, 98], [407, 130, 35]], 'p-hw') + pipe([[586, 318, 98], [586, 182, 98], [586, 182, 35]], 'p-hw') + pipe([[614, 318, 98], [614, 418, 98], [614, 418, 12]], 'p-hw') +
+    pipe([[250, 318, 98], [250, 334, 98], [890, 334, 98], [890, 226, 98], [890, 226, 14]], 'p-hr') + box(861, 252, 92, 18, 14, 12, 'i-brs') + box(692, 296, 94, 16, 12, 10, 'i-vav') +
+    tx(912, 118, 64, 'MAIN SHUTOFF', 'lb') + tx(838, 112, 62, 'BFP', 'lb') + tx(905, 250, 30, 'WH-1', 'lb') + tx(895, 285, 104, 'MV', 'lb') + tx(686, 196, 128, 'VENT', 'lb') + tx(760, 300, -50, 'DRAIN UNDER FLOOR', 'lb') + tx(150, 300, -10, 'CLEANOUT', 'lb') + tx(480, 270, 110, 'WATER PIPES', 'lb');
+
+  function lamp(x, y, em) { return box(x - 24, y - 12, 80, 48, 24, 4, em ? 'i-em' : 'i-lt'); }
+  function wire(pts) { return pipe(pts, 'p-el'); }
+  S.electrical.iso = slab + shell +
+    low([AHU, [482, 415, 26, 10, 42, 40, 'i-pan'], [482, 480, 26, 10, 36, 40, 'i-pan'], [562, 415, 0, 24, 34, 30, 'i-ahu'],
+      [62, 155, 16, 4, 10, 8, 'i-out'], [330, 72, 16, 10, 4, 8, 'i-out'], [564, 135, 16, 4, 10, 8, 'i-out'], [324, 475, 16, 4, 10, 8, 'i-out'], [472, 442, 16, 4, 18, 8, 'i-out'], [226, 158, 40, 4, 10, 8, 'i-out'], [573, 206, 40, 4, 10, 8, 'i-out'], [934, 475, 16, 4, 10, 8, 'i-out']]
+      .concat([[170, 284], [340, 284], [510, 284], [630, 284], [850, 284], [390, 352], [550, 352], [660, 352], [870, 352]].map(function (q) { return [q[0] - 4, q[1], 30, 8, 4, 12, 'i-out']; }))) +
+    wire([[145, 180, 96], [485, 180, 96], [536, 180, 96], [536, 335, 96], [488, 335, 96], [488, 430, 96], [488, 430, 66]]) + wire([[200, 320, 96], [850, 320, 96]]) + wire([[250, 510, 96], [250, 430, 96], [140, 430, 96], [140, 510, 96]]) + wire([[690, 246, 96], [770, 246, 96], [770, 230, 96]]) +
+    [[145, 180], [315, 180], [485, 180], [630, 210], [770, 230], [200, 320], [450, 320, 1], [640, 320], [850, 320, 1], [745, 400, 1], [140, 430], [250, 430], [405, 430], [870, 450], [140, 510], [250, 510]].map(function (q) { return lamp(q[0], q[1], q[2]); }).join('') +
+    box(812, 176, 34, 20, 6, 24, 'i-vav') + box(684, 240, 92, 12, 12, 9, 'i-pan') + box(764, 334, 68, 26, 4, 12, 'i-ex') + box(66, 452, 68, 4, 26, 12, 'i-ex') +
+    tx(520, 440, 44, 'LP1', 'lb') + tx(500, 545, 40, 'DP1', 'lb') + tx(598, 445, 30, 'T1', 'lb') + tx(560, 235, 112, 'HOME RUN', 'lb') + tx(790, 370, 62, 'EXIT', 'lb') + tx(822, 215, 14, 'DISCONNECT', 'lb') + tx(690, 246, 116, 'J-BOX', 'lb') + tx(450, 320, 108, 'EMERGENCY LIGHT', 'lb') + tx(860, 118, 96, 'AHU-1', 'lb');
+
+  function head3(x, y) { return pipe([[x, y, 104], [x, y, 86]], 'p-fi') + dot(x, y, 84, 4.5, 'i-hd'); }
+  S.fire.iso = slab + shell +
+    face([[690, 350, 0], [690, 570, 0], [690, 570, 80], [690, 350, 80]], 'i-rate') + face([[690, 350, 0], [710, 350, 0], [710, 350, 80], [690, 350, 80]], 'i-rate') + face([[750, 350, 0], [800, 350, 0], [800, 350, 80], [750, 350, 80]], 'i-rate') + face([[710, 350, 0], [750, 350, 0], [750, 350, 66], [710, 350, 66]], 'i-door') +
+    low([AHU, [482, 396, 34, 8, 30, 26, 'i-vav'], [62, 498, 38, 5, 24, 16, 'i-vav'], [64, 408, 34, 5, 12, 14, 'i-vav'], [760, 352, 34, 12, 5, 14, 'i-vav'], [428, 342, 14, 12, 7, 24, 'i-vav'],
+      [240, 342, 64, 18, 5, 12, 'i-out'], [580, 342, 64, 18, 5, 12, 'i-out'], [322, 515, 64, 5, 18, 12, 'i-out'], [470, 470, 64, 5, 18, 12, 'i-out']]) +
+    face([[800, 350, 0], [800, 570, 0], [800, 570, 80], [800, 350, 80]], 'i-rate') +
+    box(730, 126, 98, 70, 28, 16, 'i-flex') + box(730, 154, 98, 28, 80, 16, 'i-flex') +
+    pipe([[965, 535, 24], [905, 535, 24]], 'p-fi') + pipe([[905, 535, 0], [905, 535, 104], [905, 308, 104], [140, 308, 104]], 'p-fi big') + box(897, 527, 40, 16, 16, 12, 'i-brs') + box(897, 527, 64, 16, 16, 12, 'i-brs') + dot(965, 535, 24, 7, 'i-hd') +
+    [[145, 125, 308], [315, 125, 308], [485, 125, 308], [630, 125, 308], [810, 120, 308], [140, 308, 500], [270, 308, 500], [405, 308, 500], [535, 308, 480], [640, 308, 460], [870, 308, 440]].map(function (q) { return pipe([[q[0], q[1], 104], [q[0], q[2], 104]], 'p-fi'); }).join('') +
+    heads.concat([[870, 440], [215, 308], [360, 308], [560, 308], [740, 308]]).map(function (h) { return head3(h[0], h[1]); }).join('') +
+    let3(180, 328, 80, 'S', 'i-t') + let3(690, 328, 80, 'S', 'i-t') + let3(555, 450, 80, 'S', 'i-t') + let3(200, 455, 80, 'S', 'i-t') + let3(890, 250, 80, 'H', 'i-t') + let3(750, 190, 106, 'D', 'i-t') +
+    tx(505, 440, 14, 'FACP', 'lb') + tx(105, 525, 30, 'FAA', 'lb') + tx(870, 560, 10, 'RISER', 'lb') + tx(945, 520, 62, 'FS / TS', 'lb') + tx(965, 560, 4, 'FDC', 'lb') + tx(745, 470, 40, '2 HR STAIR', 'lb') + tx(560, 290, 118, 'SPRINKLER MAIN', 'lb') + tx(765, 165, 128, 'DUCT DETECTOR', 'lb') + tx(420, 345, 48, 'FE', 'lb');
+
+  S.hvac.say = 'The main duct runs above the hallway ceiling, VAV boxes branch off it, and soft duct drops to each diffuser. Return grilles and exhaust are left out to keep it clear.';
+  S.plumbing.say = 'Water pipes run above the ceiling and drop inside the walls. Blue is cold, red is hot, orange is the hot water return. The green drain is under the floor, which is why you need the cleanout to reach it.';
+  S.electrical.say = 'The home run is the arrow on the flat sheet. Here you can see the wire go back to panel LP1. Orange lights are on emergency power. The path of the wire is only an example, because flat drawings rarely show the real route.';
+  S.fire.say = 'One riser feeds the main above the hallway, and branches drop to each head. The red walls are the 2-hour stair. FS and TS sit on the riser. The letters mark smoke (S), heat (H) and duct (D) detectors.';
+  S.hvac.see = 'the air handler, main duct, three VAV boxes, flexible ducts and diffusers';
+  S.plumbing.see = 'the main shutoff, water heater, water pipes above the ceiling and drain under the floor';
+  S.electrical.see = 'panels, lights, switches, outlets and the home run back to panel LP1';
+  S.fire.see = 'the sprinkler riser, main and heads, the alarm panel, detectors and the rated stair';
   window.TG_PLANS.floor = {
     iso: iso, base: base, order: ['hvac', 'plumbing', 'electrical', 'fire'], sheets: S };
 })();

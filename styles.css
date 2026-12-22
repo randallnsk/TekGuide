@@ -724,3 +724,13 @@ html.gated .topbar .search, html.gated .bottomnav { display: none !important; }
 .i-ahu path { stroke: #4A5357; } .i-ahu .s1 { fill: #98A3A7; } .i-ahu .s2 { fill: #7C878B; } .i-ahu .s3 { fill: #C3CBCD; }
 .i-flex path { stroke: #6B7377; stroke-dasharray: 2 2; } .i-flex .s1 { fill: #C6CCCE; } .i-flex .s2 { fill: #AEB6B9; } .i-flex .s3 { fill: #E2E6E7; }
 .pl-iso .dr { stroke: #6B7377; stroke-width: 6; fill: none; } .i-ct { fill: none; stroke: #2C8A3C; stroke-width: 2.4 !important; } .i-t { fill: #FFC21A; stroke: #14181A; } .i-tt { fill: #14181A; font-size: 11px; font-weight: 700; }
+.pl-iso { min-width: 740px; } .pl-iso .n { font-size: 13px; }
+.pl-iso .see { fill-opacity: .5; } .pl-iso .pe { fill: none; stroke: #14181A; stroke-opacity: .55; stroke-width: 6; stroke-linecap: round; } .pl-iso .pi { fill: none; stroke-width: 4; stroke-linecap: round; }
+.pl-iso .pi.big { stroke-width: 7; } .pl-iso .p-cw { stroke: #2F8FD0; } .pl-iso .p-hw { stroke: #E0483B; } .pl-iso .p-hr { stroke: #F0A03C; } .pl-iso .p-san { stroke: #2C9A55; } .pl-iso .p-el { stroke: #F0A03C; stroke-width: 3; } .pl-iso .p-fi { stroke: #D8392D; }
+.pl-iso .pd { fill: none; stroke: #2C9A55; stroke-width: 4; } .pl-iso .pv { fill: none; stroke: #187A43; stroke-width: 4; stroke-dasharray: 7 4; } .i-fd { fill: #14181A; stroke: #2C9A55; stroke-width: 2; }
+.i-fix path { stroke: #7D878A; } .i-fix .s1 { fill: #DDE4E6; } .i-fix .s2 { fill: #C4CDD0; } .i-fix .s3 { fill: #fff; } .i-ahu ellipse { stroke: #4A5357; }
+.i-brs path { stroke: #6E5410; } .i-brs .s1 { fill: #D9A62E; } .i-brs .s2 { fill: #B98A1E; } .i-brs .s3 { fill: #F2CB66; }
+.i-pan path { stroke: #22282B; } .i-pan .s1 { fill: #4E585C; } .i-pan .s2 { fill: #394246; } .i-pan .s3 { fill: #6E797D; }
+.i-lt path { stroke: #A08A2A; } .i-lt .s1 { fill: #F2E3A0; } .i-lt .s2 { fill: #E2CF7C; } .i-lt .s3 { fill: #FFF6CC; } .i-em path { stroke: #8A4300; } .i-em .s1 { fill: #E88A2A; } .i-em .s2 { fill: #C96F14; } .i-em .s3 { fill: #FFB057; }
+.i-out path { stroke: #14181A; } .i-out .s1, .i-out .s2, .i-out .s3 { fill: #FFC21A; } .i-ex path { stroke: #0C4A28; } .i-ex .s1, .i-ex .s2 { fill: #187A43; } .i-ex .s3 { fill: #4CCB82; }
+.i-rate { fill: #E0483B; fill-opacity: .28; stroke: #A3221A; } .i-door { fill: #A3221A; fill-opacity: .6; stroke: #7A1510; } .i-hd { fill: #fff; stroke: #A3221A; stroke-width: 2; }
