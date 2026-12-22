@@ -23,10 +23,10 @@
   function err(text) { return '<p class="auth-error" role="alert">' + esc(text) + '</p>'; }
 
   // ---------- Supabase Auth (plain REST, no library) ----------
-  function api(path, body, token) {
+  function api(path, body, token, method) {
     var h = { apikey: C.supabaseAnonKey, 'Content-Type': 'application/json' };
     if (token) h.Authorization = 'Bearer ' + token;
-    return fetch(C.supabaseUrl + path, { method: 'POST', headers: h, body: JSON.stringify(body || {}) })
+    return fetch(C.supabaseUrl + path, { method: method || 'POST', headers: h, body: JSON.stringify(body || {}) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
   }
   function keepSession(s) {
@@ -40,7 +40,7 @@
     if (s.expires_at - 60 > Date.now() / 1000) return Promise.resolve(s);
     return api('/auth/v1/token?grant_type=refresh_token', { refresh_token: s.refresh_token }).then(function (j) {
       if (j.access_token) return keepSession(j);
-      if (j._status >= 400 && j._status < 500) { drop(KEY_SESSION); return null; } // refresh token no longer valid
+      if (j._status >= 400 && j._status < 500 && j._status !== 429) { drop(KEY_SESSION); return null; } // refresh token no longer valid
       throw new Error('offline');
     });
   }
@@ -124,6 +124,41 @@
         showLogin('If that email has an account, a reset link is on its way.');
       }).catch(function () { view.querySelector('#r-msg').innerHTML = err('No connection. Try again.'); });
     });
+  }
+
+  // Reached from the link in the reset email, which signs the person in for this one job.
+  function showNewPassword() {
+    screen('<h1 class="page-title">New password</h1>' +
+      '<form class="auth-form" novalidate><label class="label" for="p-new">New password</label>' +
+      '<input id="p-new" type="password" autocomplete="new-password" minlength="8" required>' +
+      '<div id="p-msg"></div><button class="btn" type="submit">Save password</button></form>');
+    var form = view.querySelector('form'), msg = view.querySelector('#p-msg'), btn = form.querySelector('button');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var pass = form.querySelector('#p-new').value;
+      if (pass.length < 8) { msg.innerHTML = err('Use at least 8 characters.'); return; }
+      btn.disabled = true; msg.innerHTML = '';
+      api('/auth/v1/user', { password: pass }, (load(KEY_SESSION) || {}).access_token, 'PUT').then(function (j) {
+        if (j._status < 300) return fn('claim-device').then(check);
+        btn.disabled = false;
+        msg.innerHTML = err(j._status === 401 || j._status === 403 ? 'This link has expired. Go back to sign in and ask for a new one.'
+          : (j.msg || 'Could not save that password. Try a different one.'));
+      }).catch(function () { btn.disabled = false; msg.innerHTML = err('No connection. Try again.'); });
+    });
+  }
+
+  // Links in Supabase emails come back as #access_token=...&type=recovery|signup, or #error=...
+  function emailLink() {
+    var h = new URLSearchParams(location.hash.slice(1));
+    if (!h.get('access_token') && !h.get('error')) return false;
+    history.replaceState(null, '', location.pathname); // keep the token out of the address bar and history
+    if (h.get('error')) { showLogin('That email link has expired or was already used. Sign in, or ask for a new link.'); return true; }
+    var email = '';
+    try { email = JSON.parse(atob(h.get('access_token').split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || ''; } catch (e) { /* only used for display */ }
+    keepSession({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_in: +h.get('expires_in') || 3600, user: { email: email } });
+    if (h.get('type') === 'recovery') showNewPassword();
+    else fn('claim-device').then(check, check);
+    return true;
   }
 
   function showSubscribe(note) {
@@ -230,7 +265,9 @@
   }
 
   // ---------- go ----------
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && started) check(); });
   if (window.TG_PRELOADED) { startApp(window.TG_PRELOADED); return; } // single-file preview
+  if (emailLink()) return;
   var params = new URLSearchParams(location.search);
   if (params.get('checkout')) history.replaceState(null, '', location.pathname + location.hash);
 
@@ -251,5 +288,4 @@
     if (load(KEY_SESSION) && cached && Date.now() - cached.checkedAt < GRACE_MS) startApp(cached.data);
     check();
   }
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && started) check(); });
 })();

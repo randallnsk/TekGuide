@@ -47,24 +47,61 @@
     }
   }
 
-  function tokens(q) { return q.toLowerCase().replace(/[^\w\s/-]/g, ' ').split(/\s+/).filter(function (t) { return t.length > 1 || /\d/.test(t); }); }
+  // Words that say nothing about the problem, so they never block a match.
+  var SKIP = ' the an is are was my in on at of to it its and or from with for this that there has have not no like get got getting keep keeps kept wont dont doesnt cant isnt '
+    .split(' ');
+  // "tripping", "tripped" and "trips" all become "trip", which matches any form of the word.
+  function stem(t) {
+    var m = t.match(/^(.{3,}?)(ing|ed)$/);
+    if (m) return m[1].replace(/([bdgmnprt])\1$/, '$1');
+    return /[^s]s$/.test(t) && t.length > 4 ? t.slice(0, -1) : t;
+  }
+  function tokens(q) {
+    var all = q.toLowerCase().replace(/['’]/g, '').replace(/[^\w\s/-]/g, ' ').split(/\s+/)
+      .filter(function (t) { return t.length > 1 || /\d/.test(t); });
+    // "no" matters in "no hot water", but only as part of the phrase, which run() scores separately.
+    var useful = all.filter(function (t) { return SKIP.indexOf(t) === -1; });
+    return (useful.length ? useful : all).map(stem);
+  }
 
+  // Emergencies always come first, however the tech words it. Titles match content/escalation.js.
+  var URGENT = [
+    { title: 'You smell gas', test: function (q) { return /rotten egg/.test(q) || (/\bgas\b/.test(q) && /smell|odou?r|leak|hiss/.test(q)); } },
+    { title: 'Smoke, fire or sparks', test: function (q) {
+      return /spark|arcing|on fire|flames?\b|burning/.test(q) || (/smok(e|ing)/.test(q) && !/detector|alarm|head/.test(q)); } },
+    { title: 'Someone is hurt', test: function (q) { return /shocked|electrocut|\bhurt\b|injur|bleeding|unconscious|passed out/.test(q); } },
+    { title: 'Water near electricity', test: function (q) { return /water|leak|flood|wet/.test(q) && /electric|outlet|breaker|panel|switchgear|transformer/.test(q); } }
+  ];
+  function urgent(q) {
+    var hits = URGENT.filter(function (u) { return u.test(q); }).map(function (u) { return u.title; });
+    return index.filter(function (it) { return it.page === 'escalate' && hits.indexOf(it.title) !== -1; });
+  }
+
+  // Returns { list, exact }. exact is false when nothing had every word and these are only the closest.
   function run(q) {
     var toks = tokens(q);
-    if (!toks.length) return [];
+    if (!toks.length) return { list: [], exact: true };
     var ql = q.toLowerCase().trim();
-    var out = [];
+    var first = urgent(ql);
+    var scored = [];
     index.forEach(function (it) {
-      var title = it.title.toLowerCase(), text = it.text.toLowerCase();
-      var hay = title + ' ' + text;
-      for (var i = 0; i < toks.length; i++) if (hay.indexOf(toks[i]) === -1) return;
+      if (first.indexOf(it) !== -1) return;
+      var title = it.title.toLowerCase(), hay = title + ' ' + it.text.toLowerCase();
+      var found = toks.filter(function (t) { return hay.indexOf(t) !== -1; });
+      if (!found.length) return;
       var score = it.boost;
       if (title.indexOf(ql) !== -1) score += 10;
-      toks.forEach(function (t) { if (title.indexOf(t) !== -1) score += 3; });
-      out.push({ it: it, score: score });
+      found.forEach(function (t) { if (title.indexOf(t) !== -1) score += 3; });
+      scored.push({ it: it, score: score, n: found.length });
     });
-    out.sort(function (a, b) { return b.score - a.score; });
-    return out.slice(0, 25).map(function (o) { return o.it; });
+    var full = scored.filter(function (o) { return o.n === toks.length; });
+    var best = scored.reduce(function (m, o) { return Math.max(m, o.n); }, 0);
+    var use = full.length ? full : scored.filter(function (o) { return o.n === best; });
+    use.sort(function (a, b) { return b.score - a.score; });
+    return {
+      list: first.concat(use.map(function (o) { return o.it; })).slice(0, full.length ? 25 : 8),
+      exact: !!(full.length || first.length)
+    };
   }
 
   function highlight(str, toks) {
@@ -98,8 +135,10 @@
         clear.hidden = !q;
         if (!q.trim()) { close(); return; }
         var toks = tokens(q);
-        current = run(q);
-        var h = '<div class="wrap"><div class="results-head label">' + current.length + (current.length === 1 ? ' match' : ' matches') + '</div>';
+        var found = run(q);
+        current = found.list;
+        var h = '<div class="wrap"><div class="results-head label">' + (current.length && !found.exact ? 'No exact match. Closest guides:' :
+          current.length + (current.length === 1 ? ' match' : ' matches')) + '</div>';
         if (!current.length) {
           h += '<p class="empty-results">Nothing found for “' + TG.esc(q) + '”. Try a simpler word, like <strong>leak</strong>, <strong>filter</strong> or <strong>boiler</strong>.</p>';
         } else {
