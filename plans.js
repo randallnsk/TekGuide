@@ -6,7 +6,7 @@
   if (!D) return;
   var f = function (s) { return TG.fmt(s, null); };
   var filter = 'all';
-  var F = D.floor, trade = 'hvac', picked = 0, big = true, solid = false;
+  var F = D.floor, trade = 'hvac', picked = 0, solid = false, zoom = 0, ZOOMS = [1, 1.5, 2.2, 3.2]; // zoom 0 = the whole drawing
   var TABS = [['read', 'How to read'], ['floor', 'Practice'], ['symbols', 'Symbols'], ['sheets', 'Sheets'], ['abbr', 'Short words']].filter(function (t) { return F || t[0] !== 'floor'; }); // saved older guides have no practice sheet
 
   function head(t) { return '<div class="section-head"><h2>' + t + '</h2></div>'; }
@@ -55,13 +55,13 @@
       var h = hit(i); if (!h) return '';
       return '<rect class="fl-hit" role="button" tabindex="0" data-plitem="' + i + '" aria-label="' + TG.esc(it[0]) + '" aria-pressed="' + (i === picked) + '" rx="6" x="' + (h[0] - h[2] / 2) + '" y="' + (h[1] - h[3] / 2) + '" width="' + h[2] + '" height="' + h[3] + '"/>';
     }).join('');
-    return '<p class="lead">' + f('A made-up clinic floor, drawn like a real set. Tap a dotted box to see that part next to the real thing.') + '</p>' +
+    return '<p class="lead">' + f('A made-up clinic floor, drawn like a real set. Tap a part to see it next to the real thing. Use + to zoom in.') + '</p>' +
       '<div class="pl-chips pl-trades" role="group" aria-label="Pick a sheet">' + F.order.map(function (id) {
         return '<button type="button" data-plsheet="' + id + '" aria-pressed="' + (id === trade) + '">' + (id === 'fire' ? 'Fire' : TG.esc(TG.sys(id).name)) + '</button>';
       }).join('') + '</div><div class="pl-chips" role="group" aria-label="Pick a view">' +
         (S.hits ? '<button type="button" data-plview="flat" aria-pressed="' + !solid + '">Flat</button><button type="button" data-plview="3d" aria-pressed="' + solid + '">3D</button>' : '') +
-        '<button type="button" data-plzoom>' + (big ? 'See it all' : 'Zoom in') + '</button></div>' +
-      '<div class="pl-view' + (big ? ' big' : '') + '" tabindex="0" role="region" aria-label="' + name + (solid ? ' in 3D' : '') + ', scrolls both ways">' + (solid ?
+        '<span class="pl-zoom"><button type="button" data-plzoom="-1" aria-label="Zoom out">\u2212</button><button type="button" data-plzoom="1" aria-label="Zoom in">+</button></span></div>' +
+      '<div class="pl-view" tabindex="0" role="region" aria-label="' + name + (solid ? ' in 3D' : '') + ', scrolls both ways">' + (solid ?
         '<svg class="pl-iso" viewBox="60 40 860 548" aria-label="Cutaway of the same made-up floor: ' + TG.esc(S.see) + '">' + S.iso + taps + '</svg>' :
         '<svg class="pl-floor" viewBox="0 0 1000 680" style="--ink:' + S.color + '"><rect width="1000" height="680" class="pp"/><g class="fl-base">' + F.base + '</g><g class="fl-art">' + S.art + '</g>' + titleBlock(S) + taps + '</svg>') + '</div>' +
       '<div id="pl-card" aria-live="polite">' + card() + '</div>' +
@@ -91,7 +91,32 @@
         (c ? '<span class="eq-credit">Photo: ' + TG.esc(c.author) + ', <a href="' + TG.esc(c.licenseUrl) + '" target="_blank" rel="noopener">' + TG.esc(c.license) + '</a>, via <a href="' + TG.esc(c.source) + '" target="_blank" rel="noopener">Wikimedia Commons</a>' + (c.changes ? '. ' + TG.esc(c.changes) : '') + '</span>' : '') + '</figcaption></figure>' : '') + '</div>' +
       (key ? '<button type="button" class="btn ghost sm eq-open" data-eq="' + key + '">Open the full guide</button>' : '') + '</article>';
   }
-  function redraw(focus) { var b = document.getElementById('plans-floor'); if (b) { b.innerHTML = floor(); center(); if ((b = b.querySelector(focus))) b.focus({ preventScroll: true }); } }
+  function redraw(focus) { var b = document.getElementById('plans-floor'); if (b) { b.innerHTML = floor(); size(); center(); if ((b = b.querySelector(focus))) b.focus({ preventScroll: true }); } }
+  function size() {
+    var v = document.querySelector('.pl-view'); if (!v) return;
+    var svg = v.querySelector('svg'), box = svg.viewBox.baseVal;
+    svg.style.width = ZOOMS[zoom] * 100 + '%';
+    v.style.maxHeight = zoom ? Math.max(v.clientWidth * box.height / box.width, innerHeight * 0.48) + 'px' : '';
+    document.querySelectorAll('[data-plzoom]').forEach(function (b) { b.setAttribute('aria-disabled', !ZOOMS[zoom + +b.getAttribute('data-plzoom')]); });
+  }
+  // Zoom toward the picked part if it is on screen, otherwise toward the middle of what is showing.
+  function zoomBy(n) {
+    if (!ZOOMS[zoom + n]) return;
+    var v = document.querySelector('.pl-view'), e = v.querySelector('.fl-hit[aria-pressed="true"]'), a = v.getBoundingClientRect(), r = e && e.getBoundingClientRect();
+    var seen = r && r.right > a.left && r.left < a.right && r.bottom > a.top && r.top < a.bottom;
+    var x = (v.scrollLeft + v.clientWidth / 2) / v.scrollWidth, y = (v.scrollTop + v.clientHeight / 2) / v.scrollHeight;
+    zoom += n; size();
+    if (seen) center(); else { v.scrollLeft = x * v.scrollWidth - v.clientWidth / 2; v.scrollTop = y * v.scrollHeight - v.clientHeight / 2; }
+  }
+  // At full view the parts are small, so a near miss picks the closest one.
+  function nearest(x, y) {
+    var best = null, far = 24;
+    document.querySelectorAll('.pl-view [data-plitem]').forEach(function (e) {
+      var r = e.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
+      if (d < far) { far = d; best = e; }
+    });
+    return best;
+  }
   function center(smooth) {
     var v = document.querySelector('.pl-view'), h = hit(picked); if (!v || !v.offsetWidth || !h) return;
     var k = v.scrollWidth / (solid ? 860 : 1000), x = h[0] - (solid ? 60 : 0), y = h[1] - (solid ? 40 : 0);
@@ -127,12 +152,12 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-plchip]');
     if (b) show(b.getAttribute('data-plchip'));
-    if ((b = e.target.closest('[data-plsheet]'))) { trade = b.getAttribute('data-plsheet'); picked = 0; redraw('[data-plsheet="' + trade + '"]'); }
+    if ((b = e.target.closest('[data-plsheet]'))) { trade = b.getAttribute('data-plsheet'); picked = 0; zoom = 0; redraw('[data-plsheet="' + trade + '"]'); }
     if ((b = e.target.closest('[data-plview]'))) { solid = b.getAttribute('data-plview') === '3d'; if (!hit(picked)) picked = 0; redraw('[data-plview="' + (solid ? '3d' : 'flat') + '"]'); }
-    if (e.target.closest('[data-plzoom]')) { big = !big; redraw('[data-plzoom]'); }
-    if ((b = e.target.closest('[data-plitem]'))) pick(+b.getAttribute('data-plitem'));
+    if ((b = e.target.closest('[data-plzoom]'))) zoomBy(+b.getAttribute('data-plzoom'));
+    if ((b = e.target.closest('[data-plitem]') || (e.target.closest('.pl-view') && nearest(e.clientX, e.clientY)))) pick(+b.getAttribute('data-plitem'));
     if ((b = e.target.closest('[data-plfind]'))) pick(+b.getAttribute('data-plfind'), true);
-    if (e.target.closest('[data-tab="floor"]')) setTimeout(center, 0);
+    if (e.target.closest('[data-tab="floor"]')) setTimeout(function () { size(); center(); }, 0);
   });
   document.addEventListener('keydown', function (e) {
     var b = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-plitem]');

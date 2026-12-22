@@ -307,7 +307,7 @@
       ['Flow and tamper switch', 905, 470, 66, 28, 'fire:6', 'fire/riser', 'FS sees water moving. TS sees the valve being turned. Moving either one sends a signal.'],
       ['Fire department connection', 972, 530, 30, 50, 'fire:7', 'fire/fdc', 'On the outside wall, where the fire truck hooks up. Keep it clear, with its caps on.'],
       ['Fire extinguisher', 435, 342, 40, 24, 'tag:FE', 'fire/ext', 'FE, or FEC when it is in a cabinet. Check that the real one is where the drawing says.'],
-      ['Rated wall and door', 730, 384, 72, 60, 'fire:8', 'fire/doors', 'The stair has a 2-hour wall. Any hole you make must be sealed with a listed firestop system. The door must close and latch by itself.']
+      ['Rated wall and door', 722, 384, 54, 60, 'fire:8', 'fire/doors', 'The stair has a 2-hour wall. Any hole you make must be sealed with a listed firestop system. The door must close and latch by itself.']
     ] };
   // The HVAC sheet again, as a cutaway: real heights instead of flat lines.
   function X(x, y) { return Math.round((x - y) * 0.6 + 380); }
