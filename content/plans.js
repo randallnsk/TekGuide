@@ -219,7 +219,7 @@
       ['Main supply duct', 610, 317, 90, 34, 'hvac:2', '', '24 inches wide and 12 inches tall. Going left it gets smaller, to 16x8, because each VAV box takes some of the air.'],
       ['VAV box', 317, 243, 60, 38, 'hvac:5', 'hvac/vav', 'VAV-1-1 controls the air for Exam 101 and 102. If both rooms are too hot, start at this box. It is above the ceiling in 102. Tags often carry a floor or air handler number, so use the whole tag when you look it up.'],
       ['Supply diffuser', 317, 125, 36, 36, 'hvac:0', '', 'The X means supply air. This one should give 150 CFM. An air balance hood tells you what it really gives.'],
-      ['Return grille', 260, 160, 36, 36, 'hvac:1', '', 'One slash means air is leaving the room. Note 1 says it goes back through the space above the ceiling, so you will not see a return duct here.'],
+      ['Return grille', 90, 220, 36, 36, 'hvac:1', '', 'One slash means air is leaving the room. Note 1 says it goes back through the space above the ceiling, so you will not see a return duct here.'],
       ['Flexible duct', 145, 169, 30, 40, 'hvac:4', '', 'The wavy line is soft duct. If one room is weak and the room next to it is fine, look here for a kink, a tear or a loose clamp.'],
       ['Volume damper', 263, 200, 34, 34, 'hvac:6', '', 'A hand damper that balances the air between rooms. Mark where the handle is before you touch it, and ask first.'],
       ['Thermostat', 384, 205, 34, 34, 'hvac:8', 'hvac/tstat', 'Follow the dashed line: this one runs VAV-1-1, which feeds two rooms. That is why Exam 101 has no thermostat of its own.'],
@@ -328,15 +328,17 @@
     [[60, 90], [170, 340], [380, 500], [540, 610], [650, 710], [750, 820], [860, 940]].map(function (w) { return face([[w[0], 350, 0], [w[1], 350, 0], [w[1], 350, 30], [w[0], 350, 30]], 'wi'); }).join('') +
     [[165, 262, 'EXAM 101'], [320, 255, 'EXAM 102'], [490, 255, 'EXAM 103'], [625, 255, 'TOILET'], [270, 555, 'WAITING'], [425, 540, 'RECEPTION'], [745, 480, 'STAIR'], [870, 480, 'STORAGE']].map(function (q) { return tx(q[0], q[1], 0, q[2]); }).join('');
   var iso = slab + shell +
+    [[90, 220], [260, 160], [430, 170], [100, 400], [450, 420]].map(function (q) { return box(q[0] - 12, q[1] - 12, 80, 24, 24, 4, 'i-brs'); }).join('') +
+    box(596, 134, 80, 24, 24, 4, 'i-brs') + box(650, 134, 80, 24, 24, 4, 'i-brs') + box(608, 140, 96, 54, 12, 10, 'i-brs') + box(630, 140, 106, 12, 12, 24, 'i-brs') +
     drop(145, 135) + box(139, 147, 100, 12, 43, 10, 'i-flex') + drop(317, 125) + box(311, 137, 100, 12, 43, 10, 'i-flex') + drop(487, 125) + box(481, 137, 100, 12, 43, 10, 'i-flex') +
     box(139, 190, 98, 185, 12, 14, 'i-sup') + box(310, 180, 98, 14, 48, 14, 'i-sup') + box(480, 180, 98, 14, 48, 14, 'i-sup') +
-    box(800, 105, 0, 110, 70, 78, 'i-ahu') + box(730, 126, 98, 130, 28, 16, 'i-sup') + box(832, 126, 78, 28, 28, 20, 'i-sup') + box(730, 154, 98, 28, 150, 16, 'i-sup') +
+    box(800, 105, 0, 110, 70, 78, 'i-ahu') + box(730, 126, 98, 130, 28, 16, 'i-sup') + box(832, 126, 78, 28, 28, 20, 'i-sup') + box(730, 154, 98, 28, 150, 16, 'i-sup') + box(726, 284, 95, 36, 10, 23, 'i-vav') +
     box(290, 228, 94, 54, 30, 22, 'i-vav') + box(460, 228, 94, 54, 30, 22, 'i-vav') + box(312, 258, 98, 10, 50, 12, 'i-sup') + box(482, 258, 98, 10, 46, 12, 'i-sup') +
-    box(100, 308, 98, 300, 18, 14, 'i-sup') + box(400, 304, 98, 358, 26, 16, 'i-sup') +
+    box(100, 308, 98, 300, 18, 14, 'i-sup') + box(258, 188, 96, 8, 16, 20, 'i-pan') + box(400, 304, 98, 358, 26, 16, 'i-sup') +
     box(222, 326, 98, 10, 46, 12, 'i-sup') + box(200, 372, 94, 54, 30, 22, 'i-vav') + box(220, 402, 98, 14, 38, 14, 'i-sup') + box(130, 440, 98, 286, 12, 14, 'i-sup') +
     [136, 270, 410].map(function (x) { return box(x - 6, 452, 100, 12, 35, 10, 'i-flex') + drop(x, 500); }).join('') +
     [[384, 205, 317, 243], [554, 205, 487, 243], [318, 418, 227, 387]].map(function (q) { return '<path class="i-ct" d="M' + pt(q[0], q[1], 45) + 'L' + pt(q[0], q[1], 105) + 'L' + pt(q[2], q[3], 105) + '"/><circle class="i-t" cx="' + X(q[0], q[1]) + '" cy="' + Y(q[0], q[1], 45) + '" r="8"/><text class="i-tt" x="' + X(q[0], q[1]) + '" y="' + (Y(q[0], q[1], 45) + 4) + '" text-anchor="middle">T</text>'; }).join('') +
-    tx(870, 118, 112, 'AHU-1', 'lb') + tx(300, 235, 126, 'VAV-1-1', 'lb') + tx(470, 235, 126, 'VAV-1-2', 'lb') + tx(212, 378, 126, 'VAV-1-3', 'lb') + tx(580, 296, 122, 'MAIN DUCT', 'lb');
+    tx(870, 118, 112, 'AHU-1', 'lb') + tx(345, 262, 76, 'VAV-1-1', 'lb') + tx(470, 235, 126, 'VAV-1-2', 'lb') + tx(212, 378, 126, 'VAV-1-3', 'lb') + tx(580, 296, 122, 'MAIN DUCT', 'lb') + tx(770, 290, 128, 'FIRE DAMPER', 'lb') + tx(640, 140, 142, 'TO EF-1', 'lb') + tx(90, 200, 100, 'RETURN', 'lb');
   // Helpers for the other three views. low() sorts things on the floor and walls back to front.
   function pipe(pts, c) { var d = 'M' + pts.map(function (q) { return pt(q[0], q[1], q[2]); }).join('L'); return '<path class="pe" d="' + d + '"/><path class="pi ' + c + '" d="' + d + '"/>'; }
   function dot(x, y, z, q, c) { return '<circle class="' + c + '" cx="' + X(x, y) + '" cy="' + Y(x, y, z) + '" r="' + q + '"/>'; }
@@ -359,7 +361,7 @@
     pipe([[940, 150, 41], [919, 150, 41]], 'p-cw') + pipe([[903, 150, 41], [868, 150, 41]], 'p-cw') + pipe([[828, 150, 41], [790, 150, 41], [790, 150, 98], [790, 302, 98], [222, 302, 98], [222, 150, 98], [222, 130, 98], [222, 130, 35]], 'p-cw') +
     pipe([[790, 215, 98], [862, 215, 98], [862, 215, 62]], 'p-cw') + pipe([[222, 156, 98], [246, 156, 98], [246, 130, 98], [246, 130, 35]], 'p-cw') + pipe([[414, 302, 98], [414, 130, 98], [414, 130, 35]], 'p-cw') + pipe([[580, 302, 98], [580, 182, 98], [580, 182, 35]], 'p-cw') + pipe([[580, 210, 98], [648, 210, 98], [648, 84, 98], [648, 84, 16]], 'p-cw') + pipe([[606, 302, 98], [606, 410, 98], [606, 410, 12]], 'p-cw') +
     pipe([[878, 215, 62], [878, 215, 98], [870, 237, 98], [870, 318, 98], [240, 318, 98], [240, 130, 98], [240, 130, 35]], 'p-hw') + pipe([[240, 168, 98], [214, 168, 98], [214, 130, 98], [214, 130, 35]], 'p-hw') + pipe([[407, 318, 98], [407, 130, 98], [407, 130, 35]], 'p-hw') + pipe([[586, 318, 98], [586, 182, 98], [586, 182, 35]], 'p-hw') + pipe([[614, 318, 98], [614, 418, 98], [614, 418, 12]], 'p-hw') +
-    pipe([[250, 318, 98], [250, 334, 98], [890, 334, 98], [890, 226, 98], [890, 226, 14]], 'p-hr') + box(861, 252, 92, 18, 14, 12, 'i-brs') + box(692, 296, 94, 16, 12, 10, 'i-vav') +
+    pipe([[250, 318, 98], [250, 334, 98], [890, 334, 98], [890, 226, 98], [890, 226, 14]], 'p-hr') + box(861, 252, 92, 18, 14, 12, 'i-brs') + box(692, 296, 94, 16, 12, 10, 'i-vav') + box(792, 328, 94, 16, 12, 10, 'i-brs') + box(643, 79, 14, 10, 10, 12, 'i-brs') +
     tx(912, 118, 64, 'MAIN SHUTOFF', 'lb') + tx(838, 112, 62, 'BFP', 'lb') + tx(905, 250, 30, 'WH-1', 'lb') + tx(895, 285, 104, 'MV', 'lb') + tx(686, 196, 128, 'VENT', 'lb') + tx(760, 300, -50, 'DRAIN UNDER FLOOR', 'lb') + tx(150, 300, -10, 'CLEANOUT', 'lb') + tx(480, 270, 110, 'WATER PIPES', 'lb');
 
   function lamp(x, y, em) { return box(x - 24, y - 12, 80, 48, 24, 4, em ? 'i-em' : 'i-lt'); }
@@ -386,7 +388,7 @@
     let3(180, 328, 80, 'S', 'i-t') + let3(690, 328, 80, 'S', 'i-t') + let3(555, 450, 80, 'S', 'i-t') + let3(200, 455, 80, 'S', 'i-t') + let3(890, 250, 80, 'H', 'i-t') + let3(750, 190, 106, 'D', 'i-t') +
     tx(505, 440, 14, 'FACP', 'lb') + tx(105, 525, 30, 'FAA', 'lb') + tx(870, 560, 10, 'RISER', 'lb') + tx(945, 520, 62, 'FS / TS', 'lb') + tx(965, 560, 4, 'FDC', 'lb') + tx(745, 470, 40, '2 HR STAIR', 'lb') + tx(560, 290, 118, 'SPRINKLER MAIN', 'lb') + tx(765, 165, 128, 'DUCT DETECTOR', 'lb') + tx(420, 345, 48, 'FE', 'lb');
 
-  S.hvac.say = 'The main duct runs above the hallway ceiling, VAV boxes branch off it, and soft duct drops to each diffuser. Return grilles and exhaust are left out to keep it clear.';
+  S.hvac.say = 'The main duct runs above the hallway ceiling, VAV boxes branch off it, and soft duct drops to each diffuser. Return grilles and exhaust are gold.';
   S.plumbing.say = 'Water pipes run above the ceiling and drop inside the walls. Blue is cold, red is hot, orange is the hot water return. The green drain is under the floor, which is why you need the cleanout to reach it.';
   S.electrical.say = 'The home run is the arrow on the flat sheet. Here you can see the wire go back to panel LP1. Orange lights are on emergency power. The path of the wire is only an example, because flat drawings rarely show the real route.';
   S.fire.say = 'One riser feeds the main above the hallway, and branches drop to each head. The red walls are the 2-hour stair. FS and TS sit on the riser. The letters mark smoke (S), heat (H) and duct (D) detectors.';
@@ -394,6 +396,17 @@
   S.plumbing.see = 'the main shutoff, water heater, water pipes above the ceiling and drain under the floor';
   S.electrical.see = 'panels, lights, switches, outlets and the home run back to panel LP1';
   S.fire.see = 'the sprinkler riser, main and heads, the alarm panel, detectors and the rated stair';
+  // Where to tap on each 3D view: same order as items. [x, y, height off the floor, width, height]. 0 = only on the flat sheet.
+  var HIT = {
+    hvac: [[855, 140, 39, 116, 118], [744, 290, 106, 44, 34], [580, 317, 118, 70, 44], [317, 243, 102, 58, 40], [317, 125, 82, 38, 34], [90, 220, 82, 36, 34], [145, 169, 105, 36, 34], [263, 196, 108, 34, 32], [384, 205, 45, 34, 34], [635, 146, 96, 74, 50], 0],
+    plumbing: [[911, 150, 42, 36, 36], [848, 150, 41, 36, 34], [870, 215, 30, 48, 58], [870, 259, 98, 34, 30], [330, 302, 98, 44, 36], [480, 318, 98, 44, 36], [640, 334, 98, 44, 36], [700, 302, 99, 34, 34], [800, 334, 99, 34, 34], [760, 278, -30, 44, 34], [186, 278, 0, 36, 34], [625, 230, 0, 34, 34], [648, 84, 18, 36, 36], [676, 196, 70, 34, 60]],
+    electrical: [[487, 425, 53, 42, 40], [574, 432, 15, 40, 40], [536, 260, 96, 44, 36], [315, 180, 82, 50, 34], [450, 320, 82, 54, 34], [340, 286, 36, 34, 36], [335, 74, 20, 34, 34], [467, 458, 18, 34, 34], [228, 163, 44, 34, 34], [777, 336, 74, 36, 36], [690, 246, 96, 36, 34], [822, 179, 46, 34, 40], [865, 140, 50, 60, 90]],
+    fire: [[486, 411, 37, 40, 36], [64, 510, 46, 36, 36], [766, 354, 41, 34, 36], [249, 344, 70, 34, 34], [690, 328, 80, 34, 34], [890, 250, 80, 34, 34], [750, 190, 106, 60, 44], [315, 125, 84, 34, 34], [905, 535, 8, 34, 34], [905, 535, 64, 36, 40], [965, 535, 24, 34, 34], [438, 341, 37, 36, 30], [745, 460, 40, 80, 60]]
+  };
+  Object.keys(HIT).forEach(function (k) {
+    S[k].hits = HIT[k].map(function (h) { return h && [X(h[0], h[1]), Y(h[0], h[1], h[2]), h[3], h[4]]; });
+  });
+  S.hvac.iso = iso;
   window.TG_PLANS.floor = {
     iso: iso, base: base, order: ['hvac', 'plumbing', 'electrical', 'fire'], sheets: S };
 })();
